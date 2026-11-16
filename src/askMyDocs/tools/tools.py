@@ -9,7 +9,6 @@ from langgraph.types import Command
 from src.askMyDocs.state.graph_state import graphState
 from src.askMyDocs.retrieval.hybrid_retriever import create_hybrid_retriever
 from src.askMyDocs.citation.citations import dedupe_chunks
-from langchain_tavily import TavilySearch
 from src.askMyDocs.nodes.web_search import web_search_node
 
 load_dotenv()
@@ -41,13 +40,11 @@ def search_documents(
         observations = []
 
         for index, chunk in enumerate(chunks, start=1):
-            text = (
-                f"Chunk {index}\n"
+            observations.append(
+                f"Retrieved chunk {index}\n"
                 f"Content: {chunk.page_content}\n"
                 f"Metadata: {chunk.metadata}"
             )
-
-            observations.append(text)
 
         observation = "\n\n".join(observations)
     else:
@@ -68,24 +65,29 @@ def search_documents(
 
 
 @tool
-def search_web(query: str) -> str:
-    """Search the public web only as a fallback for book-related questions.
+def search_web(
+    query: str,
+    state: Annotated[graphState, InjectedState],
+    tool_call_id: Annotated[str, InjectedToolCallId],
+) -> Command:
+    """Search the public web as a fallback for book-related questions.
 
-    Use this tool only when:
+    Use this tool when:
 
     1. The user asks about new developments, recent updates, or
        information that may have changed since the book was published.
     2. The indexed book knowledge base does not contain enough
-       relevant information to answer the user's question successfully.
+       relevant information to answer the question successfully.
 
-    First, use search_document to check the indexed book knowledge
-    base for relevant evidence.
+    Prefer searching the indexed document knowledge base first.
 
-    If the book provides sufficient evidence for the question,
-    do not use this tool.
+    If the book provides sufficient evidence, do not use this tool.
 
     When the book provides partial evidence, use this tool only
     to find the missing information needed to answer the question.
+
+    When the question explicitly requires current information,
+    use this tool to supplement the document evidence.
 
     Keep the web search focused on the original book-related topic
     and the specific information that is missing or outdated.
@@ -100,15 +102,56 @@ def search_web(query: str) -> str:
 
     web_results = result.get("web_search_results", [])
 
-    if not web_results:
-        return "No relevant web search results were found."
+    previous_results = state.get("web_search_results", [])
 
-    return "\n\n".join(
-        (
-            f"Title: {item.get('title', '')}\n"
-            f"URL: {item.get('url', '')}\n"
-            f"Content: {item.get('content', '')}\n"
-            f"Score: {item.get('score', 0.0)}"
+    # Accumulate results across multiple web tool calls.
+    combined_results = previous_results + web_results
+
+    # Deduplicate web sources by URL.
+    unique_results = []
+    seen_urls = set()
+
+    for item in combined_results:
+        url = item.get("url", "").strip()
+
+        if not url or url in seen_urls:
+            continue
+
+        seen_urls.add(url)
+        unique_results.append(item)
+
+    web_citations = [
+        {
+            "source": item.get("title") or item.get("url", "Unknown"),
+            "page": None,
+            "snippet": item.get("content", ""),
+            "url": item.get("url", ""),
+        }
+        for item in unique_results
+    ]
+
+    if web_results:
+        observation = "\n\n".join(
+            (
+                f"Title: {item.get('title', '')}\n"
+                f"URL: {item.get('url', '')}\n"
+                f"Content: {item.get('content', '')}\n"
+                f"Score: {item.get('score', 0.0)}"
+            )
+            for item in web_results
         )
-        for item in web_results
+    else:
+        observation = "No relevant web search results were found."
+
+    return Command(
+        update={
+            "web_search_results": unique_results,
+            "web_citations": web_citations,
+            "messages": [
+                ToolMessage(
+                    content=observation,
+                    tool_call_id=tool_call_id,
+                )
+            ],
+        }
     )

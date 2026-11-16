@@ -7,6 +7,7 @@ from langchain_core.documents import Document
 
 
 class graphState(TypedDict, total=False):
+
     # Question and conversation
     question: str
     messages: Annotated[list[AnyMessage], add_messages]
@@ -41,13 +42,18 @@ class graphState(TypedDict, total=False):
     web_search_results: list[dict[str, Any]]
     web_citations: list[dict[str, str]]
 
-    # Answer evaluation and retries (not used yet)
+    # Answer evaluation and retries
     retry_count: int
-    retry_feedback: str
-    evaluation_passed: bool
-    evaluation_reason: str
-    missing_information: str
+    max_retries: int
+    evaluation_result: dict[str, Any]
+    evaluation_feedback: str
 
+    # Best answer tracking
+    best_answer: str
+    best_score: float
+    best_citations: list
+
+    # Retry routing
     next_action: Literal[
         "finish",
         "retry_documents",
@@ -55,5 +61,5 @@ class graphState(TypedDict, total=False):
         "retry_combined",
     ]
 
-    # Optional evaluator diagnostics
+    # Evaluator diagnostics
     evaluation_scores: dict[str, Any]

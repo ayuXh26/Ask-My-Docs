@@ -1,14 +1,23 @@
+
 import re
 
-# [1]   [1, 2]   [1,2,3]  (optional leading spaces are swallowed when a marker is removed)
-_MARKER = re.compile(r"([ \t]*)\[(\d+(?:\s*,\s*\d+)*)\]")
-# 【1】  【1†L1-L5】  【1, 2】 style markers some models emit -> normalised to [1]
-_FANCY = re.compile(r"【(\d+(?:\s*,\s*\d+)*)(?:†[^】]*)?】")
+# [1], [1, 2], [1,2,3]
+_MARKER = re.compile(
+    r"([ \t]*)\[(\d+(?:\s*,\s*\d+)*)\]"
+)
+
+# 【1】, 【1†L1-L5】, 【1, 2】
+_FANCY = re.compile(
+    r"【(\d+(?:\s*,\s*\d+)*)(?:†[^】]*)?】"
+)
+
 # "[1] ." -> "[1]."
 _PUNCT = re.compile(r"(\])[ \t]+([.,;:!?])")
+
 # [1][1] -> [1]
 _DUPLICATE = re.compile(r"(\[\d+\])(?:\1)+")
-# Never touch ``` code blocks: arr[1] is not a citation
+
+# Do not modify fenced code blocks.
 _CODE_FENCE = re.compile(r"(```.*?```)", re.DOTALL)
 
 
@@ -18,43 +27,56 @@ def normalize_markers(text):
 
 def validate_citations(answer, sources):
     """
-    Validate the model's [n] markers against the sources it was given.
+    Validate citation markers against available sources.
 
-    - markers pointing to non-existent sources are removed
-    - remaining markers are renumbered 1..N by first appearance in the answer
-    - returns the cleaned answer plus bookkeeping; `citation_map` is {old_id: new_id}
+    - Removes citations referencing unavailable source IDs.
+    - Renumbers valid citations by first appearance.
+    - Preserves the order of IDs within a multi-source citation.
     """
+
     valid_ids = {source["id"] for source in sources}
+
     id_map = {}
     invalid = []
 
     def _replace(match):
         lead, raw_ids = match.group(1), match.group(2)
+
         kept = []
+
         for raw in raw_ids.split(","):
             old = int(raw)
+
             if old not in valid_ids:
                 if old not in invalid:
                     invalid.append(old)
                 continue
+
             new = id_map.setdefault(old, len(id_map) + 1)
+
             if new not in kept:
                 kept.append(new)
+
         if not kept:
             return ""
-        return lead + "".join(f"[{n}]" for n in sorted(kept))
+
+        return lead + "".join(f"[{n}]" for n in kept)
 
     parts = _CODE_FENCE.split(normalize_markers(answer))
+
     cleaned = "".join(
-        part if part.startswith("```") else _PUNCT.sub(r"\1\2", _MARKER.sub(_replace, part))
+        part
+        if part.startswith("```")
+        else _PUNCT.sub(r"\1\2", _MARKER.sub(_replace, part))
         for part in parts
     )
+
     cleaned = _DUPLICATE.sub(r"\1", cleaned).strip()
 
     return {
         "answer": cleaned,
-        "used_citations": list(id_map),         # original ids, in order of appearance
-        "citation_map": id_map,                 # original id -> final id
+        "used_citations": list(id_map),
+        "citation_map": id_map,
         "invalid_citations": sorted(invalid),
         "has_citations": bool(id_map),
         "is_valid": not invalid,
@@ -62,8 +84,13 @@ def validate_citations(answer, sources):
 
 
 def strip_citations(text):
-    """Remove all [n] markers, e.g. before saving an answer into chat history."""
+    """Remove citation markers outside fenced code blocks."""
+
     parts = _CODE_FENCE.split(normalize_markers(text))
+
     return "".join(
-        part if part.startswith("```") else _MARKER.sub("", part) for part in parts
+        part
+        if part.startswith("```")
+        else _MARKER.sub("", part)
+        for part in parts
     ).strip()

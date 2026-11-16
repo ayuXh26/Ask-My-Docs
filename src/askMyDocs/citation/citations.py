@@ -71,3 +71,50 @@ def group_chunks(documents):
 def extract_sources(documents):
     return [source for source, _ in group_chunks(documents)]
 
+
+def build_unified_sources(documents, web_citations):
+    """
+    Combine document and web sources into one citation list.
+
+    Document sources are grouped by file and page.
+    Web sources are deduplicated by URL.
+    All sources receive unique sequential IDs.
+    """
+
+    unified_sources = []
+
+    # 1. Extract document sources using existing logic
+    document_sources = extract_sources(documents)
+
+    for source in document_sources:
+        unified_sources.append({
+            "id": len(unified_sources) + 1,
+            "source": source["source"],
+            "page": source["page"],
+            "snippet": source["snippet"],
+            "type": "document",
+        })
+
+    # 2. Add web sources
+    seen_urls = set()
+
+    for citation in web_citations:
+        url = citation.get("url", "").strip()
+
+        # Avoid duplicate web sources
+        if url and url in seen_urls:
+            continue
+
+        if url:
+            seen_urls.add(url)
+
+        unified_sources.append({
+            "id": len(unified_sources) + 1,
+            "source": citation.get("source", "Unknown"),
+            "page": None,
+            "snippet": citation.get("snippet", ""),
+            "url": url,
+            "type": "web",
+        })
+
+    return unified_sources
