@@ -19,41 +19,46 @@ cloud      = "aws"
 region     = "us-east-1"
 
 
-def create_vector_store():
-    try:
-        pc.create_index(
-            name = index_name,
-            dimension = dimension,
-            metric = metric,
-            spec = ServerlessSpec(cloud=cloud, region=region)
+
+def create_vector_store(index_name):
+    # Prevent accidentally overwriting an existing experiment index
+    existing_indexes = pc.list_indexes().names()
+
+    if index_name in existing_indexes:
+        raise ValueError(
+            f"Index '{index_name}' already exists. "
+            "Choose a new index name for this experiment."
         )
 
-        while True:
-            status = pc.describe_index(index_name).status
-            if status.get("ready"):
-                print(f"Index: {index_name} created successfully and is ready to use")
-                break
-            else:
-                print("Waiting for index to become ready")
-                time.sleep(2)
+    pc.create_index(
+        name=index_name,
+        dimension=dimension,
+        metric=metric,
+        spec=ServerlessSpec(cloud=cloud, region=region)
+    )
 
-    except Exception as e:
-        print(f"Failed to create index: '{index_name}' : {e}")
+    while True:
+        status = pc.describe_index(index_name).status
 
+        if status.get("ready"):
+            print(f"Index: {index_name} created successfully")
+            break
+
+        print("Waiting for index to become ready")
+        time.sleep(2)
 
     index = pc.Index(index_name)
 
-
-    vectors = []
     chunks, embeddings = embedding_docs()
 
-    #Creating the records
-    for i, (chunk,embedding) in enumerate(zip(chunks, embeddings)):   # -> zip(chunks, embeddings) => pairs chunk <-> embedding
+    vectors = []
+
+    for i, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
         vectors.append({
-            "id" : f"chunk - {i}",
+            "id": f"chunk-{i}",
             "values": embedding,
             "metadata": {
-                **chunk.metadata, # -> unpacking the dictionary and putting everything inside the metadata
+                **chunk.metadata,
                 "text": chunk.page_content
             }
         })
@@ -61,29 +66,25 @@ def create_vector_store():
     batch_size = 100
 
     for i in range(0, len(vectors), batch_size):
-
         batch = vectors[i:i + batch_size]
-
         index.upsert(vectors=batch)
 
         print(f"Uploaded {i + len(batch)} / {len(vectors)} vectors")
 
-
     print(index.describe_index_stats())
 
-def load_vector_store():
-    try:
-        index = pc.Index(index_name)
 
-        vector_store = PineconeVectorStore(
-            index = index,
-            embedding = embedding_model
-        )
+def load_vector_store(index_name="ask-my-docs"):
+    index = pc.Index(index_name)
 
-        print(f"Index: {index_name} loaded successfully")
+    vector_store = PineconeVectorStore(
+        index=index,
+        embedding=embedding_model
+    )
 
-        return vector_store
-    except Exception as e:
-        print(f"Failed to load index: '{index_name}' : {e}")
+    print(f"Index: {index_name} loaded successfully")
+
+    return vector_store
+
         
         
