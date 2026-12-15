@@ -1,7 +1,7 @@
 [project]
 name = "askmydocs"
 version = "0.1.0"
-description = "Add your description here"
+description = "Document-grounded QA with hybrid retrieval, LangGraph agents, and citation verification"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
