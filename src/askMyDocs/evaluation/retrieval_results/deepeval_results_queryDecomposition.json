@@ -1,0 +1,442 @@
+[
+    {
+        "id": "factual_01",
+        "question_type": "factual",
+        "question": "According to the book, how many tweets is a user allowed to post on Twitter within a 3-hour window?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the first node in retrieval contexts clearly states 'Twitter limits the number of tweets to 300 per 3 hours [2],' directly answering the question, while all subsequent nodes discuss unrelated limits or general rate limiting concepts and are correctly ranked lower.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the sentence in the expected output directly matches information from node 1 in the retrieval context, confirming complete alignment.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.15384615384615385,
+                "reason": "The score is 0.15 because although the relevant statements 'Twitter limits the number of tweets to 300 per 3 hours' and 'A user can write no more than 2 posts per second' directly address the input, the majority of the retrieval context is irrelevant, focusing on unrelated rate limits and API requests, as noted in reasons like 'The statement refers to requests per minute, not tweets per 3-hour window.'",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "factual_02",
+        "question_type": "factual",
+        "question": "What is Google Docs API's default rate limit for read requests, as mentioned in the rate limiter chapter?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the first node in retrieval contexts clearly provides the exact default limit for Google Docs API read requests, while all subsequent nodes, ranked lower, contain only general or unrelated information such as explanations of rate limiters or unrelated rate limits. This perfect ordering ensures relevant information is prioritized above irrelevant content.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by node 1 in the retrieval context, which explicitly states the default limit for Google Docs APIs read requests.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.35714285714285715,
+                "reason": "The score is 0.36 because while the context includes the relevant statement 'Google docs APIs have the following default limit: 300 per user per 60 seconds for read requests,' much of the retrieval context is irrelevant, such as statements about Twitter tweet limits and unrelated rate limits, which dilute the overall relevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "factual_03",
+        "question_type": "factual",
+        "question": "In the unique ID generator design interview, how many bits must the generated IDs fit into, and what generation throughput is required?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the first two nodes in retrieval contexts clearly state that IDs fit into 64-bit and the generation throughput is 10,000 IDs per second, perfectly matching the input. The irrelevant nodes appear lower in ranking since they either mention different bit sizes, lack explicit throughput details, or provide less precise information, ensuring relevant nodes are prioritized.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by the nodes in the retrieval context, specifically node 1 and node 2, which confirm both the 64-bit ID requirement and the generation rate of over 10,000 unique IDs per second. Great alignment!",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.5,
+                "reason": "The score is 0.50 because while relevant statements like 'IDs fit into 64-bit' and 'Ability to generate over 10,000 unique IDs per second' directly address bit size and throughput, many other statements are irrelevant, such as 'IDs could be non-numeric' and 'IDs do not go up with time,' reducing overall contextual relevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "factual_04",
+        "question_type": "factual",
+        "question": "In the URL shortener chapter, what is the assumed daily volume of URLs generated, and what characters are allowed in the shortened URL?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the relevant nodes in retrieval contexts 1 and 2, which explicitly state the daily volume and allowed characters, are ranked higher than the irrelevant nodes in positions 3, 4, and 5 that discuss unrelated details like hash length and storage. This perfect ordering ensures maximum contextual precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by node 1 in the retrieval context, which clearly states both the daily URL generation and the character set used for shortened URLs.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.7333333333333333,
+                "reason": "The score is 0.73 because while the retrieval context includes relevant data such as '100 million URLs are generated per day.' and 'Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).', it also contains several irrelevant statements like 'As short as possible.' and 'Assume average URL length is 100' that do not address the daily volume or allowed characters, reducing overall relevancy.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "factual_05",
+        "question_type": "factual",
+        "question": "What are the scale requirements given for the chat system design -- daily active users and maximum group chat size?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.9166666666666666,
+                "reason": "The score is 0.92 because the relevant nodes in retrieval contexts 1, 2, and 4 clearly state the scale requirements, such as '50 million daily active users (DAU)' and 'maximum of 100 people' for group chat size, and these are ranked near the top. However, the score is not higher because node 3, which assumes '10 million daily active users (DAU)' and contradicts the expected scale, and node 5, which lacks the required information, appear relatively high in the ranking, slightly lowering the precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node 1 and node 4 in the retrieval context, accurately reflecting the requirements for daily active users and maximum group chat size.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.35294117647058826,
+                "reason": "The score is 0.35 because while the input asks specifically about scale requirements like daily active users and maximum group chat size, only a few statements such as 'It should support 50 million daily active users (DAU)' and 'A maximum of 100 people' directly address these. Most other statements focus on features or general design aspects unrelated to scale, as noted in the reasons for irrelevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "factual_06",
+        "question_type": "factual",
+        "question": "In the news feed system chapter, what is the maximum number of friends a user can have, and what is the daily active user count assumed?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all nodes in retrieval contexts that provide the key data points—such as 'How many friends can a user have? Interviewer: 5000' and '10 million daily active users (DAU)'—are ranked higher (nodes 1 to 3) than those that only discuss general news feed concepts without relevant figures (nodes 4 and 5). This clear separation ensures perfect contextual precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by multiple nodes in the retrieval context that explicitly mention both 5,000 friends and 10 million daily active users, ensuring complete alignment.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.4444444444444444,
+                "reason": "The score is 0.44 because while the relevant statements clearly state 'A user can have up to 5000 friends' and 'The daily active user count assumed is 10 million,' many reasons for irrelevancy highlight that most context discusses unrelated topics like feed sorting, system availability, and performance, which lowers overall relevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "factual_07",
+        "question_type": "factual",
+        "question": "How many autocomplete suggestions does the search autocomplete system return, and what determines which suggestions are shown?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the first node in retrieval contexts clearly states both the exact number of autocomplete suggestions and the determining factor, 'popularity, decided by the historical query frequency,' which perfectly matches the input. Although subsequent nodes mention related concepts like popularity or suggestion counts, they lack the precise details found in the first node and are correctly ranked lower.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by node 1 in the retrieval context, which explicitly mentions the number of autocomplete suggestions and their selection based on popularity and historical query frequency.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.6470588235294118,
+                "reason": "The score is 0.65 because while the relevant statements clearly specify that the system returns 5 suggestions and determines them based on popularity and historical query frequency, many other statements focus on unrelated aspects like response time, data size, and request frequency, which reduces overall contextual relevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "conceptual_01",
+        "question_type": "conceptual",
+        "question": "Explain the tradeoff a distributed key-value store must make when a network partition occurs, according to CAP theorem, and give an example of when each choice is appropriate.",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.7000000000000001,
+                "reason": "The score is 0.70 because relevant nodes in retrieval contexts 1, 4, and 5 are ranked relatively high, effectively explaining the tradeoff and providing examples. However, irrelevant nodes appear as early as node 2 and 3, which only introduce concepts or define consistency without addressing the tradeoff, lowering the precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by the relevant nodes in the retrieval context, specifically nodes 1, 4, and 5, which clearly explain the trade-offs between consistency, availability, and partition tolerance in distributed systems.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.7692307692307693,
+                "reason": "The score is 0.77 because while the retrieval context includes key relevant statements such as 'a CP key-value store supports consistency and partition tolerance while sacrificing availability' and 'In a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability,' it also contains irrelevant or incomplete information like 'n1 is automatically replicated to n2 and n3' that does not address the tradeoff or examples requested.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "conceptual_02",
+        "question_type": "conceptual",
+        "question": "Why does the fixed window counter rate-limiting algorithm allow more requests through than intended, and under what conditions does this happen?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8666666666666667,
+                "reason": "The score is 0.87 because the relevant nodes explaining the fixed window counter's behavior and examples are ranked mostly higher, such as the first node highlighting 'Spike in traffic at the edges of a window' and the second node providing a concrete example at rank 2. However, some irrelevant nodes appear at ranks 3 and 4, discussing unrelated topics like queue tuning and memory consumption, which lowers the score from being perfect.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node 1 and node 2 in the retrieval context, which explain the burst of traffic around window boundaries causing quota exceedance and provide a clear example with 5 requests per minute.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.5714285714285714,
+                "reason": "The score is 0.57 because while the relevant statements like 'Spike in traffic at the edges of a window could cause more requests than the allowed quota to go through' and 'A major problem with this algorithm is that a burst of traffic at the edges of time windows could cause more requests than allowed quota to go through' address why the fixed window counter allows more requests, much of the retrieval context is irrelevant as it includes incomplete explanations and unrelated details such as memory consumption and sliding window algorithms.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "conceptual_03",
+        "question_type": "conceptual",
+        "question": "What problem does consistent hashing solve compared to the naive hash(key) % N approach for distributing data across servers?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.6388888888888888,
+                "reason": "The score is 0.64 because the first node in retrieval contexts, ranked highest, is irrelevant as it does not address the problem with the naive hash(key) % N approach or how consistent hashing solves it, which lowers the score. However, the subsequent nodes ranked 2nd to 4th are relevant and provide clear explanations about the challenges and benefits of consistent hashing, justifying the moderate precision.",
+                "success": false
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node(s) in retrieval context: sentence 1 is backed by node 1's mention of mitigating hotspot keys and node 2's note on minimizing data movement, while sentence 2 is supported by node 2's high-level explanation of consistent hashing and node 4's Wikipedia quote on limited key redistribution. This comprehensive alignment ensures complete contextual recall.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.8333333333333334,
+                "reason": "The score is 0.83 because while transitional phrases like 'Let us revisit how consistent hashing works at a high-level' are irrelevant, key statements such as 'Mitigate hotspot key problem,' 'Consistent hashing helps to mitigate the problem by distributing the data more evenly,' and 'Minimized keys are redistributed when servers are added or removed' directly address the problem consistent hashing solves compared to naive hashing.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "conceptual_04",
+        "question_type": "conceptual",
+        "question": "Why was WebSocket chosen as the primary communication protocol for the chat system, and does every feature of the chat app need to use it?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the first two nodes in retrieval contexts, ranked 1st and 2nd, clearly explain why WebSocket was chosen and clarify that not all features need to use it, while the lower-ranked nodes focus on unrelated architectural details or lack explanation on the protocol choice, ensuring relevant information is prioritized perfectly.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node(s) in the retrieval context, with the first, second, and fifth nodes confirming WebSocket's bidirectional and real-time communication advantages, and the first node clarifying that traditional HTTP is still used for certain features like sign up and login.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.8333333333333334,
+                "reason": "The score is 0.83 because while some statements like 'WebSocket was chosen as the main communication protocol for its bidirectional communication' and 'Most features (sign up, login, user...) do not have to use WebSocket' directly address the input, other parts of the context are irrelevant or incomplete, such as descriptions of chat types that do not explain the choice or usage of WebSocket.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "conceptual_05",
+        "question_type": "conceptual",
+        "question": "What are the two main problems with the sliding window log algorithm's predecessor, the fixed window counter, and how does the sliding window log fix them at a mechanical level?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8333333333333333,
+                "reason": "The score is 0.83 because the relevant nodes in retrieval contexts 1 and 3 are correctly ranked higher, as they directly address the fixed window counter's problem and the sliding window log's mechanical fix. However, the score is not higher due to irrelevant nodes like node 2, which discusses unrelated memory consumption, appearing before some relevant information, and nodes 4 and 5, which provide no pertinent details, slightly lowering the precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node 1, which explains the fixed window counter issue with traffic bursts at window edges, and node 3, which details how the sliding window log algorithm addresses this by tracking timestamps and managing them in a cache like Redis. There are no unsupported parts, resulting in a perfect contextual recall.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.47058823529411764,
+                "reason": "The score is 0.47 because while the retrieval context includes relevant statements like 'Spike in traffic at the edges of a window could cause more requests than the allowed quota to go through' and 'The sliding window log algorithm fixes the issue of more requests to go through at the edges of a window,' much of the context is irrelevant as noted by reasons such as 'The statement discusses the token bucket algorithm, which is unrelated' and 'The statement only lists algorithms without addressing the problems or fixes,' reducing overall relevancy.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "multi_doc_01",
+        "question_type": "multi_document",
+        "question": "How does the key-value store chapter build on the consistent hashing chapter to distribute data, and what does it add on top of the basic consistent hashing algorithm?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.95,
+                "reason": "The score is 0.95 because most relevant nodes are ranked near the top, such as the first three nodes in retrieval contexts explaining consistent hashing and its mechanisms. However, the fourth node, which is irrelevant as it only summarizes benefits without addressing how the key-value store builds on consistent hashing, appears before the fifth relevant node that discusses key-value store features like data replication. This slight misordering of an irrelevant node at rank 4 prevents a perfect score.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by the nodes in retrieval context. Sentence 1 is backed by nodes 1, 2, and 3 which describe consistent hashing and the clockwise traversal on the ring. Sentences about data replication and virtual nodes are supported by nodes 1 and 5, confirming replication and capacity-based distribution. There are no unsupported elements, making the recall complete and accurate.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.9333333333333333,
+                "reason": "The score is 0.93 because the relevant statements explain how consistent hashing distributes nodes on a ring and addresses key redistribution, while the key-value store chapter adds components like data replication and consistency. The irrelevancy reason highlights that interview process comments do not pertain to the technical build on consistent hashing.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "multi_doc_02",
+        "question_type": "multi_document",
+        "question": "Compare how the news feed system and the chat system chapters each get new content to other users -- what mechanism does each use, and how do the two mechanisms differ?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.75,
+                "reason": "The score is 0.75 because the first relevant node in retrieval contexts clearly explains the news feed system's mechanism and is ranked first, and the fourth node, which explains the chat system's mechanism, is ranked fourth. However, some irrelevant nodes ranked second and third discuss related topics like news feed fetching and publishing but do not address the chat system or the comparison, lowering the precision.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because every sentence in the expected output is fully supported by node 1, which details the fanout and notification services, and node 4, which explains the use of WebSocket for real-time chat and the role of stateless HTTP services for other features. This comprehensive alignment ensures complete contextual recall.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.7333333333333333,
+                "reason": "The score is 0.73 because relevant statements like 'Fanout service: push new content to friends’ news feed.' and 'WebSocket is used for real-time communication between the client and server.' provide insight into the mechanisms for news feed and chat systems, but several retrieval context statements such as 'details will be explained in Chapter 11' and 'Figure 3-1 and Figure 3-2 present high-level designs' lack specific mechanism details, limiting full relevance.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "multi_doc_03",
+        "question_type": "multi_document",
+        "question": "The unique ID generator chapter lists several approaches to generating IDs across distributed systems. How might the URL shortener chapter's need for short, unique codes relate to those approaches, and which one would be least suitable and why?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.7,
+                "reason": "The score is 0.70 because relevant nodes in retrieval contexts 1 and 5 are ranked higher, with node 1 introducing foundational concepts and node 5 explicitly listing and evaluating ID generation approaches. However, irrelevant nodes appear relatively high at ranks 2, 3, and 4, discussing local sequence generators and URL conversion details that do not directly address the suitability of ID generation methods, preventing a higher score.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node 5 in the retrieval context, which details various unique ID generation methods and explains why UUIDs are less suitable due to their length, perfectly aligning with the output.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.8666666666666667,
+                "reason": "The score is 0.87 because the relevant statements clearly connect unique ID generation approaches to the URL shortener's need for short, unique codes, such as 'Auto_increment does not work in a distributed environment' and 'We settle on snowflake as it supports all our use cases,' while the reasons for irrelevancy highlight that some context statements like the example URL are unrelated, justifying a high but not perfect relevancy.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "multi_doc_04",
+        "question_type": "multi_document",
+        "question": "Both the rate limiter chapter and the search autocomplete chapter deal with a database or cache becoming a bottleneck under high query volume. Summarize how each chapter frames that bottleneck problem.",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8055555555555555,
+                "reason": "The score is 0.81 because relevant nodes discussing the rate limiter and search autocomplete bottlenecks are mostly ranked near the top, such as the first node which 'discusses the rate limiter chapter and mentions controlling the rate of traffic and API request counts,' and the third and fourth nodes which relate directly to bottleneck issues. However, some irrelevant nodes appear relatively high, like the second node about benefits of rate limiting that does not address bottlenecks and the fifth node defining cache generally, lowering the precision since these irrelevant nodes are ranked above some relevant ones.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 0.5,
+                "reason": "The score is 0.50 because sentences about the rate limiter (sentence 1) are well supported by nodes 1, 4, and 5 in the retrieval context, which discuss request counting and caching in Redis. However, the part about search autocomplete and top-k query suggestions (sentence 2) lacks support, as no nodes mention these topics or related details like SQL queries or frequency tables.",
+                "success": false
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.75,
+                "reason": "The score is 0.75 because while the retrieval context includes relevant details such as how the rate limiter controls traffic rate using Redis counters and the challenges in building search autocomplete (e.g., sharding and ranking models), it lacks a clear, direct framing of the bottleneck problem under high query volume as requested. The reasons for irrelevancy highlight missing explicit connections to the bottleneck framing, which lowers the score.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "terminology_01",
+        "question_type": "terminology",
+        "question": "Define 'virtual nodes' as used in the consistent hashing and key-value store chapters, and explain the heterogeneity property they support.",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all nodes explaining virtual nodes and heterogeneity are ranked above the node discussing unrelated data replication. Nodes 1 to 4 in retrieval contexts clearly define and elaborate on virtual nodes and their role in supporting heterogeneity, while the irrelevant node 5 is correctly placed last.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because all sentences in the expected output are fully supported by node(s) in the retrieval context: sentence 1 is backed by nodes 1 and 2 explaining virtual nodes representing servers, and sentence 2 is supported by node 3 detailing how virtual nodes reflect server capacity for heterogeneity.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.7142857142857143,
+                "reason": "The score is 0.71 because while the retrieval context includes relevant explanations such as 'A technique called virtual nodes or replicas is used to solve these problems' and 'the number of virtual nodes for a server is proportional to the server capacity,' it also contains incomplete and unrelated statements like 'The statement about data replication is unrelated' and 'The statement is incomplete,' which reduce overall relevancy.",
+                "success": true
+            }
+        }
+    },
+    {
+        "id": "terminology_02",
+        "question_type": "terminology",
+        "question": "What is the 'URL Frontier' component in the web crawler design, and where does it sit in the crawling pipeline?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8041666666666667,
+                "reason": "The score is 0.80 because most relevant nodes in the retrieval contexts, such as the 1st, 3rd, 4th, and 5th nodes, clearly explain what the URL Frontier is and its position in the crawling pipeline. However, the 2nd node, ranked higher than some relevant nodes, discusses related components without addressing the URL Frontier directly, which lowers the precision since irrelevant information appears before all relevant nodes.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because the sentence in the expected output is fully supported by node 4 in the retrieval context, which clearly describes the process of adding seed URLs to the URL Frontier and the HTML Downloader fetching URLs from it, perfectly matching the output.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.6666666666666666,
+                "reason": "The score is 0.67 because while the retrieval context includes relevant statements such as 'The component that stores URLs to be downloaded is called the URL Frontier' and 'HTML Downloader fetches a list of URLs from URL Frontier,' many statements are irrelevant, like 'The statement describes the URL Seen component, not the URL Frontier' and 'Content Parser parses HTML pages,' which do not address what the URL Frontier is or its position in the crawling pipeline.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "terminology_03",
+        "question_type": "terminology",
+        "question": "In the news feed system, what does 'fanout' refer to?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8875,
+                "reason": "The score is 0.89 because most relevant nodes are ranked near the top, such as the first and second nodes which clearly define fanout as pushing posts to friends' news feeds. However, the third node, which is irrelevant as it discusses 'fanout on read' without defining fanout or the push process, appears before some relevant nodes, lowering the score slightly. Overall, the ranking effectively prioritizes relevant information, justifying the high but not perfect score.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by multiple nodes in the retrieval context (nodes 1, 2, and 4), which collectively describe the fanout service's role in pushing new posts to friends' news feed caches, ensuring accurate and complete coverage.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.45,
+                "reason": "The score is 0.45 because while the relevant statements clearly define 'fanout' as 'the process of delivering a post to all friends' and describe its models, many retrieved statements focus on unrelated topics like user authentication, spam prevention, and caching, which do not explain 'fanout'.",
+                "success": false
+            }
+        }
+    },
+    {
+        "id": "terminology_04",
+        "question_type": "terminology",
+        "question": "What is 'multi-master replication' as an approach to generating unique IDs, and what is its main drawback?",
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.75,
+                "reason": "The score is 0.75 because relevant nodes explaining the mechanism (node 1) and drawbacks (node 4) of multi-master replication are ranked higher, but some irrelevant nodes (nodes 2, 3, and 5) appear within the top five, lowering the precision. Specifically, node 2 only lists multi-master replication without details, node 3 summarizes unrelated content, and node 5 discusses a different topic, which should be ranked lower than the detailed relevant nodes.",
+                "success": true
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "reason": "The score is 1.00 because sentences 1 and 2 in the expected output are fully supported by node 1 and node 4 in the retrieval context, which explain the unique ID generation method and its drawbacks clearly, with no conflicting or missing information.",
+                "success": true
+            },
+            "ContextualRelevancyMetric": {
+                "score": 0.6923076923076923,
+                "reason": "The score is 0.69 because while the retrieval context includes relevant statements like 'Multi-master replication uses the databases’ auto_increment feature' and 'This strategy has some major drawbacks: hard to scale with multiple data centers,' much of the context focuses on other ID generation methods or local IDs, as noted in the reasons for irrelevancy stating it 'does not explain what multi-master replication is or its main drawback.'",
+                "success": false
+            }
+        }
+    }
+]

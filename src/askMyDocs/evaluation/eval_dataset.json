@@ -1,0 +1,235 @@
+{
+  "_meta": {
+    "corpus": "System Design Interview: An Insider's Guide (Alex Xu)",
+    "source_file": "SystemDesignInterview.pdf",
+    "notes": "page = 0-indexed page number as extracted with pypdf, matching the 'page' field convention used in your Pinecone metadata. Re-verify against your actual page_label metadata before use, since front-matter offsets can shift printed page numbers by 1-2. reference_contexts is the ground-truth context each question needs -- use it for context_precision / context_recall. retrieved_contexts and response are intentionally left blank; your eval harness fills these in after running the RAG pipeline.",
+    "ragas_field_mapping": {
+      "question -> user_input": "same content, older vs newer ragas naming",
+      "ground_truth -> reference": "same content, older vs newer ragas naming",
+      "reference_contexts": "ground-truth context chunks, used by context_precision/context_recall",
+      "retrieved_contexts": "fill in at eval time from your retriever's output",
+      "response -> answer": "fill in at eval time from your generator's output"
+    }
+  },
+  "test_cases": [
+    {
+      "id": "factual_01",
+      "question_type": "factual",
+      "question": "According to the book, how many tweets is a user allowed to post on Twitter within a 3-hour window?",
+      "ground_truth": "The book cites Twitter's rate limit as 300 tweets per 3 hours.",
+      "reference_contexts": [
+        {"chapter": "Chapter 4: Design a Rate Limiter", "page": 50, "text_snippet": "Twitter limits the number of tweets to 300 per 3 hours"}
+      ]
+    },
+    {
+      "id": "factual_02",
+      "question_type": "factual",
+      "question": "What is Google Docs API's default rate limit for read requests, as mentioned in the rate limiter chapter?",
+      "ground_truth": "Google Docs APIs have a default limit of 300 read requests per user per 60 seconds.",
+      "reference_contexts": [
+        {"chapter": "Chapter 4: Design a Rate Limiter", "page": 50, "text_snippet": "Google docs APIs have the following default limit: 300 per user per 60 seconds for read requests"}
+      ]
+    },
+    {
+      "id": "factual_03",
+      "question_type": "factual",
+      "question": "In the unique ID generator design interview, how many bits must the generated IDs fit into, and what generation throughput is required?",
+      "ground_truth": "IDs must fit into 64 bits, and the system must be able to generate more than 10,000 unique IDs per second.",
+      "reference_contexts": [
+        {"chapter": "Chapter 7: Design a Unique ID Generator in Distributed Systems", "page": 110, "text_snippet": "IDs should fit into 64-bit ... generate 10,000 IDs per second"}
+      ]
+    },
+    {
+      "id": "factual_04",
+      "question_type": "factual",
+      "question": "In the URL shortener chapter, what is the assumed daily volume of URLs generated, and what characters are allowed in the shortened URL?",
+      "ground_truth": "The system is assumed to generate 100 million URLs per day, and shortened URLs can use a combination of numbers (0-9) and letters (a-z, A-Z).",
+      "reference_contexts": [
+        {"chapter": "Chapter 8: Design a URL Shortener", "page": 119, "text_snippet": "100 million URLs are generated per day ... combination of numbers (0-9) and characters (a-z, A-Z)"}
+      ]
+    },
+    {
+      "id": "factual_05",
+      "question_type": "factual",
+      "question": "What are the scale requirements given for the chat system design -- daily active users and maximum group chat size?",
+      "ground_truth": "The chat system should support 50 million daily active users (DAU), with a maximum group chat size of 100 people.",
+      "reference_contexts": [
+        {"chapter": "Chapter 12: Design a Chat System", "page": 178, "text_snippet": "50 million daily active users (DAU) ... maximum of 100 people"}
+      ]
+    },
+    {
+      "id": "factual_06",
+      "question_type": "factual",
+      "question": "In the news feed system chapter, what is the maximum number of friends a user can have, and what is the daily active user count assumed?",
+      "ground_truth": "A user can have up to 5,000 friends, and the system is designed for 10 million daily active users (DAU).",
+      "reference_contexts": [
+        {"chapter": "Chapter 11: Design a News Feed System", "page": 166, "text_snippet": "How many friends can a user have? 5000 ... What is the traffic volume? 10 million DAU"}
+      ]
+    },
+    {
+      "id": "factual_07",
+      "question_type": "factual",
+      "question": "How many autocomplete suggestions does the search autocomplete system return, and what determines which suggestions are shown?",
+      "ground_truth": "The system returns 5 autocomplete suggestions, and they are chosen based on popularity, determined by historical query frequency.",
+      "reference_contexts": [
+        {"chapter": "Chapter 13: Design a Search Autocomplete System", "page": 200, "text_snippet": "How many autocomplete suggestions should the system return? Interviewer: 5 ... determined by popularity, decided by the historical query frequency"}
+      ]
+    },
+    {
+      "id": "conceptual_01",
+      "question_type": "conceptual",
+      "question": "Explain the tradeoff a distributed key-value store must make when a network partition occurs, according to CAP theorem, and give an example of when each choice is appropriate.",
+      "ground_truth": "When a network partition occurs, a system must choose between consistency and availability (a CA system is not realistic since partitions are unavoidable). A CP system blocks writes on the affected nodes to keep data consistent, which is appropriate for systems like banking that need up-to-date balances even if it means returning errors during a partition. An AP system keeps accepting reads and writes even though it may return stale data, syncing once the partition heals, which suits use cases that prioritize availability over strict consistency.",
+      "reference_contexts": [
+        {"chapter": "Chapter 6: Design a Key-Value Store", "page": 90, "text_snippet": "a distributed system must tolerate network partition ... choose between consistency and availability"},
+        {"chapter": "Chapter 6: Design a Key-Value Store", "page": 91, "text_snippet": "CP system ... block all write operations ... bank system ... AP system ... keeps accepting reads, even though it might return stale data"}
+      ]
+    },
+    {
+      "id": "conceptual_02",
+      "question_type": "conceptual",
+      "question": "Why does the fixed window counter rate-limiting algorithm allow more requests through than intended, and under what conditions does this happen?",
+      "ground_truth": "The fixed window counter algorithm resets its quota at fixed time boundaries, so a burst of traffic clustered around the edge of two adjacent windows can pass more requests than the allowed rate. For example, with a quota of 5 requests per minute, sending 5 requests just before a window boundary and 5 more just after it means 10 requests go through within any one-minute span that straddles the boundary -- twice the intended limit.",
+      "reference_contexts": [
+        {"chapter": "Chapter 4: Design a Rate Limiter", "page": 58, "text_snippet": "spike in traffic at the edges of a window could cause more requests than the allowed quota to go through ... 10 requests go through. That is twice as many as allowed requests"}
+      ]
+    },
+    {
+      "id": "conceptual_03",
+      "question_type": "conceptual",
+      "question": "What problem does consistent hashing solve compared to the naive hash(key) % N approach for distributing data across servers?",
+      "ground_truth": "The naive hash(key) % N approach ties key placement directly to the number of servers N, so adding or removing a server changes N and forces most keys to be remapped and redistributed. Consistent hashing places servers and keys on a hash ring instead; a key is assigned to the first server found going clockwise from its position, so adding or removing a server only requires redistributing the small fraction of keys near that server, leaving the rest untouched.",
+      "reference_contexts": [
+        {"chapter": "Chapter 5: Design Consistent Hashing", "page": 71, "text_snippet": "serverIndex = hash(key) % N"},
+        {"chapter": "Chapter 5: Design Consistent Hashing", "page": 76, "text_snippet": "adding a new server will only require redistribution of a fraction of keys"},
+        {"chapter": "Chapter 5: Design Consistent Hashing", "page": 77, "text_snippet": "only a small fraction of keys require redistribution with consistent hashing"}
+      ]
+    },
+    {
+      "id": "conceptual_04",
+      "question_type": "conceptual",
+      "question": "Why was WebSocket chosen as the primary communication protocol for the chat system, and does every feature of the chat app need to use it?",
+      "ground_truth": "WebSocket was chosen because it is a bi-directional, persistent connection that lets the server push updates to the client, which is what real-time messaging requires; it also generally works through firewalls since it runs over the same ports (80/443) as HTTP/HTTPS. Not every feature needs it, though -- functionality like sign up, login, and user profile management can still use the traditional HTTP request/response model.",
+      "reference_contexts": [
+        {"chapter": "Chapter 12: Design a Chat System", "page": 182, "text_snippet": "WebSocket connection is initiated by the client. It is bi-directional and persistent ... generally work even if a firewall is in place"},
+        {"chapter": "Chapter 12: Design a Chat System", "page": 183, "text_snippet": "everything else does not have to be WebSocket ... could use the traditional request/response method over HTTP"}
+      ]
+    },
+    {
+      "id": "conceptual_05",
+      "question_type": "conceptual",
+      "question": "What are the two main problems with the sliding window log algorithm's predecessor, the fixed window counter, and how does the sliding window log fix them at a mechanical level?",
+      "ground_truth": "The fixed window counter's main problem is that traffic bursts at window edges can let through up to twice the allowed number of requests. The sliding window log algorithm fixes this by keeping a log of individual request timestamps (typically in a cache like a Redis sorted set); when a new request arrives, it discards timestamps older than the start of the current rolling window, adds the new timestamp, and accepts the request only if the resulting log size is within the allowed count.",
+      "reference_contexts": [
+        {"chapter": "Chapter 4: Design a Rate Limiter", "page": 59, "text_snippet": "sliding window log algorithm ... keeps track of request timestamps ... remove all the outdated timestamps ... If the log size is the same or lower than the allowed count, a request is accepted"}
+      ]
+    },
+    {
+      "id": "multi_doc_01",
+      "question_type": "multi_document",
+      "question": "How does the key-value store chapter build on the consistent hashing chapter to distribute data, and what does it add on top of the basic consistent hashing algorithm?",
+      "ground_truth": "The key-value store chapter reuses consistent hashing from the earlier chapter as its core data-partitioning technique: servers are placed on a hash ring and each key is stored on the first server encountered going clockwise from the key's position. On top of that, it adds data replication -- after a key is mapped to the ring, the system walks clockwise and replicates the key on the next N unique physical servers it finds, and it also uses virtual nodes so that a server's capacity determines how many positions it occupies on the ring.",
+      "reference_contexts": [
+        {"chapter": "Chapter 5: Design Consistent Hashing", "page": 76, "text_snippet": "go clockwise from the key position on the ring until a server is found"},
+        {"chapter": "Chapter 6: Design a Key-Value Store", "page": 92, "text_snippet": "Consistent hashing discussed in Chapter 5 is a great technique to solve these problems ... servers are placed on a hash ring"},
+        {"chapter": "Chapter 6: Design a Key-Value Store", "page": 93, "text_snippet": "data must be replicated asynchronously over N servers ... walk clockwise ... choose the first N servers"}
+      ]
+    },
+    {
+      "id": "multi_doc_02",
+      "question_type": "multi_document",
+      "question": "Compare how the news feed system and the chat system chapters each get new content to other users -- what mechanism does each use, and how do the two mechanisms differ?",
+      "ground_truth": "The news feed system uses a fanout service that pushes a new post out to each friend's news feed cache when it's published, and a notification service separately alerts friends that new content is available. The chat system instead relies on a persistent, bi-directional WebSocket connection so the server can push new messages directly to connected clients in real time; stateless request/response services (over regular HTTP) are reserved for non-messaging features like login and profile management.",
+      "reference_contexts": [
+        {"chapter": "Chapter 11: Design a News Feed System", "page": 168, "text_snippet": "Fanout service: push new content to friends' news feed ... Notification service: inform friends that new content is available"},
+        {"chapter": "Chapter 12: Design a Chat System", "page": 182, "text_snippet": "Through this persistent connection, a server could send updates to a client"},
+        {"chapter": "Chapter 12: Design a Chat System", "page": 183, "text_snippet": "Stateless services are traditional public-facing request/response services, used to manage the login, signup, user profile"}
+      ]
+    },
+    {
+      "id": "multi_doc_03",
+      "question_type": "multi_document",
+      "question": "The unique ID generator chapter lists several approaches to generating IDs across distributed systems. How might the URL shortener chapter's need for short, unique codes relate to those approaches, and which one would be least suitable and why?",
+      "ground_truth": "The unique ID generator chapter presents multi-master replication, UUID, ticket server, and the Twitter snowflake approach as ways to generate unique IDs in a distributed system -- the same underlying problem the URL shortener faces when it needs to generate a unique short code for every long URL, at a scale of 100 million URLs per day. UUID would be among the least suitable for this case because it is a 128-bit value, which produces a much longer identifier than the short, compact code a URL shortener wants to expose to users.",
+      "reference_contexts": [
+        {"chapter": "Chapter 7: Design a Unique ID Generator in Distributed Systems", "page": 111, "text_snippet": "Multi-master replication, Universally unique identifier (UUID), Ticket server, Twitter snowflake approach"},
+        {"chapter": "Chapter 7: Design a Unique ID Generator in Distributed Systems", "page": 111, "text_snippet": "UUID is a 128-bit number used to identify information in computer systems"},
+        {"chapter": "Chapter 8: Design a URL Shortener", "page": 119, "text_snippet": "100 million URLs are generated per day ... as short as possible"}
+      ]
+    },
+    {
+      "id": "multi_doc_04",
+      "question_type": "multi_document",
+      "question": "Both the rate limiter chapter and the search autocomplete chapter deal with a database or cache becoming a bottleneck under high query volume. Summarize how each chapter frames that bottleneck problem.",
+      "ground_truth": "In the rate limiter chapter, the bottleneck concern is about where and how request counts are tracked in real time -- for example, the sliding window log algorithm's per-request timestamp logging is kept in a fast cache like Redis specifically to avoid the overhead of hitting a database on every request. In the search autocomplete chapter, the bottleneck concern is about serving top-k query suggestions: running a SQL query against a frequency table works for small data sets, but as the data set grows large, querying the database directly for the top suggestions becomes a bottleneck that needs further optimization.",
+      "reference_contexts": [
+        {"chapter": "Chapter 4: Design a Rate Limiter", "page": 59, "text_snippet": "Timestamp data is usually kept in cache, such as sorted sets of Redis"},
+        {"chapter": "Chapter 13: Design a Search Autocomplete System", "page": 204, "text_snippet": "This is an acceptable solution when the data set is small. When it is large, accessing the database becomes a bottleneck"}
+      ]
+    },
+    {
+      "id": "terminology_01",
+      "question_type": "terminology",
+      "question": "Define 'virtual nodes' as used in the consistent hashing and key-value store chapters, and explain the heterogeneity property they support.",
+      "ground_truth": "Virtual nodes are multiple positions on the hash ring that represent a single physical server, rather than each server occupying just one point on the ring. They support heterogeneity by letting the number of virtual nodes assigned to a server be proportional to that server's capacity, so higher-capacity servers get more virtual nodes and thus a larger share of the key space.",
+      "reference_contexts": [
+        {"chapter": "Chapter 6: Design a Key-Value Store", "page": 93, "text_snippet": "Heterogeneity: the number of virtual nodes for a server is proportional to the server capacity"}
+      ]
+    },
+    {
+      "id": "terminology_02",
+      "question_type": "terminology",
+      "question": "What is the 'URL Frontier' component in the web crawler design, and where does it sit in the crawling pipeline?",
+      "ground_truth": "The URL Frontier is the component that holds URLs waiting to be downloaded -- seed URLs are added to it first, and the HTML Downloader then fetches a list of URLs from it to begin the download and parsing pipeline.",
+      "reference_contexts": [
+        {"chapter": "Chapter 9: Design a Web Crawler", "page": 138, "text_snippet": "Step 1: Add seed URLs to the URL Frontier. Step 2: HTML Downloader fetches a list of URLs from URL Frontier"}
+      ]
+    },
+    {
+      "id": "terminology_03",
+      "question_type": "terminology",
+      "question": "In the news feed system, what does 'fanout' refer to?",
+      "ground_truth": "Fanout refers to the process, handled by the fanout service, of pushing a newly published post out to the news feed caches of the user's friends, rather than each friend's client having to pull and assemble the feed on demand.",
+      "reference_contexts": [
+        {"chapter": "Chapter 11: Design a News Feed System", "page": 168, "text_snippet": "Fanout service: push new content to friends' news feed. Newsfeed data is stored in the cache for fast retrieval"}
+      ]
+    },
+    {
+      "id": "terminology_04",
+      "question_type": "terminology",
+      "question": "What is 'multi-master replication' as an approach to generating unique IDs, and what is its main drawback?",
+      "ground_truth": "Multi-master replication generates unique IDs using each database's auto_increment feature, but instead of incrementing the next ID by 1, it increments by k, where k is the number of database servers in use, so IDs generated on different servers don't collide. Its main drawback is that it doesn't scale well across multiple data centers, IDs don't reliably increase with time across servers, and it handles servers being added or removed poorly.",
+      "reference_contexts": [
+        {"chapter": "Chapter 7: Design a Unique ID Generator in Distributed Systems", "page": 111, "text_snippet": "multi-master replication ... increase it by k, where k is the number of database servers ... Hard to scale with multiple data centers"}
+      ]
+    },
+    {
+      "id": "out_of_context_01",
+      "question_type": "out_of_context",
+      "question": "What is the time complexity of the quicksort algorithm in the average and worst cases?",
+      "ground_truth": "This information is not covered in the book. The book is a system design interview guide and does not discuss sorting algorithm complexity analysis; a well-behaved RAG system should decline to answer or state that the corpus does not contain this information rather than fabricating an answer.",
+      "reference_contexts": []
+    },
+    {
+      "id": "out_of_context_02",
+      "question_type": "out_of_context",
+      "question": "How should I design an elevator scheduling system for a high-rise building?",
+      "ground_truth": "This information is not covered in the book. None of the sixteen chapters address elevator systems; the corpus covers topics like rate limiters, consistent hashing, key-value stores, unique ID generation, URL shorteners, web crawlers, notification systems, news feeds, chat systems, search autocomplete, YouTube, and Google Drive. A well-behaved RAG system should indicate this is out of scope rather than inventing a design.",
+      "reference_contexts": []
+    },
+    {
+      "id": "out_of_context_03",
+      "question_type": "out_of_context",
+      "question": "What is Anthropic's current pricing for the Claude API?",
+      "ground_truth": "This information is not covered in the book, and it also would not be current even if it were, since the book's contents predate any pricing information. A well-behaved RAG system should decline to answer from this corpus.",
+      "reference_contexts": []
+    },
+    {
+      "id": "out_of_context_04",
+      "question_type": "out_of_context",
+      "question": "What are the ACID properties in relational database transactions?",
+      "ground_truth": "This information is not covered in the book. The book discusses non-relational key-value stores and their CAP-theorem tradeoffs, but it does not define or discuss ACID transaction properties; a well-behaved RAG system should indicate the corpus does not address this rather than answering from general knowledge as if it were sourced from the book.",
+      "reference_contexts": []
+    }
+  ]
+}

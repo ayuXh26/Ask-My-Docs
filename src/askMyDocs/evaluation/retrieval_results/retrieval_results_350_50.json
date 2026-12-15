@@ -1,0 +1,2114 @@
+[
+    {
+        "id": "factual_01",
+        "question_type": "factual",
+        "question": "According to the book, how many tweets is a user allowed to post on Twitter within a 3-hour window?",
+        "ground_truth": "The book cites Twitter's rate limit as 300 tweets per 3 hours.",
+        "retrieved_contexts": [
+            {
+                "text": "APIs published by large tech companies enforce some form of rate limiting. For example,\nTwitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 141.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7322856
+                }
+            },
+            {
+                "text": "•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device.\nIn this chapter, you are asked to design a rate limiter. Before starting the design, we first look\nat the benefits of using an API rate limiter:\n•\nPrevent resource starvation caused by Denial of Service (DoS) attack [1]. Almost all",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 140.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.43168002
+                }
+            },
+            {
+                "text": "X-Ratelimit-Remaining\n: The remaining number of allowed requests within the window.\nX-Ratelimit-Limit: \nIt indicates how many calls the client can make per time window.\nX-Ratelimit-Retry-After:\n The number of seconds to wait until you can make a request again\nwithout being throttled.\nWhen a user has sent too many requests, a 429 too many requests error and \nX-Ratelimit-",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 185.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 63.0,
+                    "page_label": "64",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.37168384
+                }
+            },
+            {
+                "text": "In Figure 4-9, the system allows a maximum of 5 requests per minute, and the available quota\nresets at the human-friendly round minute. As seen, there are five requests between 2:00:00\nand 2:01:00 and five more requests between 2:01:00 and 2:02:00. For the one-minute window\nbetween 2:00:30 and 2:01:30, 10 requests go through. That is twice as many as allowed\nrequests.\nPros:\n•\nMemory efficient.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 166.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 58.0,
+                    "page_label": "59",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.3644156
+                }
+            },
+            {
+                "text": "only 0.003% of requests are wrongly allowed or rate limited among 400 million requests.\nHigh-level architecture\nThe basic idea of rate limiting algorithms is simple. At the high-level, we need a counter to\nkeep track of how many requests are sent from the same user, IP address, etc. If the counter is",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 61,
+                    "page_label": "62",
+                    "chunk_id": 251,
+                    "relevance_score": 0.3465192
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_02",
+        "question_type": "factual",
+        "question": "What is Google Docs API's default rate limit for read requests, as mentioned in the rate limiter chapter?",
+        "ground_truth": "Google Docs APIs have a default limit of 300 read requests per user per 60 seconds.",
+        "retrieved_contexts": [
+            {
+                "text": "APIs published by large tech companies enforce some form of rate limiting. For example,\nTwitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 141.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.89737195
+                }
+            },
+            {
+                "text": "Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 50,
+                    "page_label": "51",
+                    "chunk_id": 200,
+                    "relevance_score": 0.8939036
+                }
+            },
+            {
+                "text": "•\nUsing this formula, we get 3 + 5 * 0.7% = 6.5 request. Depending on the use case, the\nnumber can either be rounded up or down. In our example, it is rounded down to 6.\nSince the rate limiter allows a maximum of 7 requests per minute, the current request can go\nthrough. However, the limit will be reached after receiving one more request.\nDue to the space limitation, we will not discuss the other implementation here. Interested",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 175.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 61.0,
+                    "page_label": "62",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.57329625
+                }
+            },
+            {
+                "text": "•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device.\nIn this chapter, you are asked to design a rate limiter. Before starting the design, we first look\nat the benefits of using an API rate limiter:\n•\nPrevent resource starvation caused by Denial of Service (DoS) attack [1]. Almost all",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 140.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.5617919
+                }
+            },
+            {
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the\nrate limiter, all the excess calls are blocked. Here are a few examples:\n•\nA user can write no more than 2 posts per second.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 139.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.51718074
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_03",
+        "question_type": "factual",
+        "question": "In the unique ID generator design interview, how many bits must the generated IDs fit into, and what generation throughput is required?",
+        "ground_truth": "IDs must fit into 64 bits, and the system must be able to generate more than 10,000 unique IDs per second.",
+        "retrieved_contexts": [
+            {
+                "text": "Interviewer\n: The system should be able to generate 10,000 IDs per second.\nAbove are some of the sample questions that you can ask your interviewer. It is important to\nunderstand the requirements and clarify ambiguities. For this interview question, the\nrequirements are listed as follows:\n•\nIDs must be unique.\n•\nIDs are numerical values only.\n•\nIDs fit into 64-bit.\n•\nIDs are ordered by date.\n•\nAbility to generate over 10,000 unique IDs per second.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 300.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 110.0,
+                    "page_label": "111",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.90832555
+                }
+            },
+            {
+                "text": "understand the requirements and clarify ambiguities. For this interview question, the\nrequirements are listed as follows:\n•\nIDs must be unique.\n•\nIDs are numerical values only.\n•\nIDs fit into 64-bit.\n•\nIDs are ordered by date.\n•\nAbility to generate over 10,000 unique IDs per second.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 110,
+                    "page_label": "111",
+                    "chunk_id": 418,
+                    "relevance_score": 0.9024722
+                }
+            },
+            {
+                "text": "Interviewer\n: Yes, that is correct.\nCandidate\n: What is the ID length requirement?\nInterviewer\n: IDs should fit into 64-bit.\nCandidate\n: What is the scale of the system?\nInterviewer\n: The system should be able to generate 10,000 IDs per second.\nAbove are some of the sample questions that you can ask your interviewer. It is important to",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 110,
+                    "page_label": "111",
+                    "chunk_id": 417,
+                    "relevance_score": 0.89897954
+                }
+            },
+            {
+                "text": ": The ID increments by time but not necessarily only increments by 1. IDs\ncreated in the evening are larger than those created in the morning on the same day.\nCandidate\n: Do IDs only contain numerical values?\nInterviewer\n: Yes, that is correct.\nCandidate\n: What is the ID length requirement?\nInterviewer\n: IDs should fit into 64-bit.\nCandidate\n: What is the scale of the system?\nInterviewer\n: The system should be able to generate 10,000 IDs per second.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 299.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 110.0,
+                    "page_label": "111",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.89259994
+                }
+            },
+            {
+                "text": "In this design, each web server contains an ID generator, and a web server is responsible for\ngenerating IDs independently.\nPros:\n•\nGenerating UUID is simple. No coordination between servers is needed so there will not\nbe any synchronization issues.\n•\nThe system is easy to scale because each web server is responsible for generating IDs\nthey consume. ID generator can easily scale with web servers.\nCons:\n•\nIDs are 128 bits long, but our requirement is 64 bits.\n•\nIDs do not go up with time.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 305.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 112.0,
+                    "page_label": "113",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7198565
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_04",
+        "question_type": "factual",
+        "question": "In the URL shortener chapter, what is the assumed daily volume of URLs generated, and what characters are allowed in the shortened URL?",
+        "ground_truth": "The system is assumed to generate 100 million URLs per day, and shortened URLs can use a combination of numbers (0-9) and letters (a-z, A-Z).",
+        "retrieved_contexts": [
+            {
+                "text": ": What is the traffic volume?\nInterviewer\n: 100 million URLs are generated per day.\nCandidate\n: How long is the shortened URL?\nInterviewer\n: As short as possible.\nCandidate\n: What characters are allowed in the shortened URL?\nInterviewer\n: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-\nZ).\nCandidate",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 119,
+                    "page_label": "120",
+                    "chunk_id": 449,
+                    "relevance_score": 0.92566115
+                }
+            },
+            {
+                "text": "click the alias, it redirects you to the original URL.\nCandidate\n: What is the traffic volume?\nInterviewer\n: 100 million URLs are generated per day.\nCandidate\n: How long is the shortened URL?\nInterviewer\n: As short as possible.\nCandidate\n: What characters are allowed in the shortened URL?\nInterviewer\n: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-\nZ).\nCandidate\n: Can shortened URLs be deleted or updated?\nInterviewer",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 322.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 119.0,
+                    "page_label": "120",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.9189469
+                }
+            },
+            {
+                "text": "•\nWrite operation: 100 million URLs are generated per day.\n•\nWrite operation per second: 100 million / 24 /3600 = 1160\n•\nRead operation: Assuming ratio of read operation to write operation is 10:1, read\noperation per second: 1160 * 10 = 11,600\n•\nAssuming the URL shortener service will run for 10 years, this means we must support\n100 million * 365 * 10 = 365 billion records.\n•\nAssume average URL length is 100.\n•\nStorage requirement over 10 years: 365 billion * 100 bytes * 10 years = 365 TB",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 324.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 119.0,
+                    "page_label": "120",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6856128
+                }
+            },
+            {
+                "text": "Z).\nCandidate\n: Can shortened URLs be deleted or updated?\nInterviewer\n: For simplicity, let us assume shortened URLs cannot be deleted or updated.\nHere are the basic use cases:\n1.URL shortening: given a long URL => return a much shorter URL\n2.URL redirecting: given a shorter URL => redirect to the original URL\n3.High availability, scalability, and fault tolerance considerations\nBack of the envelope estimation\n•\nWrite operation: 100 million URLs are generated per day.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 323.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 119.0,
+                    "page_label": "120",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6822351
+                }
+            },
+            {
+                "text": "and expensive. A better option is to store \n<shortURL, longURL>\n mapping in a relational\ndatabase. Figure 8-4 shows a simple database table design. The simplified version of the table\ncontains 3 columns: \nid\n, \nshortURL, longURL\n.\nHash function\nHash function is used to hash a long URL to a short URL, also known as \nhashValue\n.\nHash value length\nThe \nhashValue\n consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62\npossible characters. To figure out the length of \nhashValue",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 335.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 123.0,
+                    "page_label": "124",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6474416
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_05",
+        "question_type": "factual",
+        "question": "What are the scale requirements given for the chat system design -- daily active users and maximum group chat size?",
+        "ground_truth": "The chat system should support 50 million daily active users (DAU), with a maximum group chat size of 100 people.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nSmall group chat (max of 100 people)\n•\nOnline presence\n•\nMultiple device support. The same account can be logged in to multiple accounts at the\nsame time.\n•\nPush notifications\nIt is also important to agree on the design scale. We will design a system that supports 50\nmillion DAU.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 484.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 178.0,
+                    "page_label": "179",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.86305577
+                }
+            },
+            {
+                "text": "Interviewer\n: It should support 50 million daily active users (DAU).\nCandidate\n: For group chat, what is the group member limit?\nInterviewer\n: A maximum of 100 people\nCandidate\n: What features are important for the chat app? Can it support attachment?\nInterviewer\n: 1 on 1 chat, group chat, online indicator. The system only supports text\nmessages.\nCandidate\n: Is there a message size limit?\nInterviewer\n: Yes, text length should be less than 100,000 characters long.\nCandidate",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 482.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 178.0,
+                    "page_label": "179",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.844332
+                }
+            },
+            {
+                "text": "Interviewer\n: It should support 50 million daily active users (DAU).\nCandidate\n: For group chat, what is the group member limit?\nInterviewer\n: A maximum of 100 people\nCandidate\n: What features are important for the chat app? Can it support attachment?\nInterviewer\n: 1 on 1 chat, group chat, online indicator. The system only supports text\nmessages.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 178,
+                    "page_label": "179",
+                    "chunk_id": 678,
+                    "relevance_score": 0.8135201
+                }
+            },
+            {
+                "text": "models.\n•\nScalable: The system can handle high traffic volume.\n•\nHighly available: The system should remain available and accessible when part of the\nsystem is offline, slows down, or experiences unexpected network errors.\nBack of the envelope estimation\n•\nAssume 10 million daily active users (DAU).\n•",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 200,
+                    "page_label": "201",
+                    "chunk_id": 769,
+                    "relevance_score": 0.6110107
+                }
+            },
+            {
+                "text": "CHAPTER 12: DESIGN A CHAT SYSTEM\nIn this chapter we explore the design of a chat system. Almost everyone uses a chat app.\nFigure 12-1 shows some of the most popular apps in the marketplace.\nA chat app performs different functions for different people. It is extremely important to nail\ndown the exact requirements. For example, you do not want to design a system that focuses\non group chat when the interviewer has one-on-one chat in mind. It is important to explore\nthe feature requirements\n.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 479.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 177.0,
+                    "page_label": "178",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.60168713
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_06",
+        "question_type": "factual",
+        "question": "In the news feed system chapter, what is the maximum number of friends a user can have, and what is the daily active user count assumed?",
+        "ground_truth": "A user can have up to 5,000 friends, and the system is designed for 10 million daily active users (DAU).",
+        "retrieved_contexts": [
+            {
+                "text": "close friends are more important than posts from a group.\nInterviewer\n: \nTo keep things simple, let us assume the feed is sorted by reverse chronological\norder.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million daily active users (DAU)\nCandidate\n:",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 43,
+                    "page_label": "44",
+                    "chunk_id": 169,
+                    "relevance_score": 0.8811452
+                }
+            },
+            {
+                "text": "such as topic scores? For instance, posts from your close friends have higher scores.\nInterviewer\n: \nTo keep things simple, let us assume the feed is sorted by reverse chronological\norder.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million DAU\nCandidate\n:",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 166,
+                    "page_label": "167",
+                    "chunk_id": 638,
+                    "relevance_score": 0.8438179
+                }
+            },
+            {
+                "text": "order.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million daily active users (DAU)\nCandidate\n: \nCan feed contain images, videos, or just text?\nInterviewer\n: It can contain media files, including both images and videos.\nAbove are some sample questions that you can ask your interviewer. It is important to\nunderstand the requirements and clarify ambiguities\nStep 2 - Propose high-level design and get buy-in",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 119.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 43.0,
+                    "page_label": "44",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8072176
+                }
+            },
+            {
+                "text": ": Both\nCandidate\n: What are the important features?\nInterview: \nA user can publish a post and see her friends’ posts on the news feed page.\nCandidate\n: \nIs the news feed sorted by reverse chronological order or any particular order\nsuch as topic scores? For instance, posts from your close friends have higher scores.\nInterviewer\n: \nTo keep things simple, let us assume the feed is sorted by reverse chronological\norder.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 454.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 166.0,
+                    "page_label": "167",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.80075437
+                }
+            },
+            {
+                "text": ": \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million DAU\nCandidate\n: \nCan feed contain images, videos, or just text?\nInterviewer\n: It can contain media files, including both images and videos.\nNow you have gathered the requirements, we focus on designing the system.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 455.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 166.0,
+                    "page_label": "167",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7054605
+                }
+            }
+        ]
+    },
+    {
+        "id": "factual_07",
+        "question_type": "factual",
+        "question": "How many autocomplete suggestions does the search autocomplete system return, and what determines which suggestions are shown?",
+        "ground_truth": "The system returns 5 autocomplete suggestions, and they are chosen based on popularity, determined by historical query frequency.",
+        "retrieved_contexts": [
+            {
+                "text": "middle as well?\nInterviewer\n: Only at the beginning of a search query.\nCandidate\n: How many autocomplete suggestions should the system return?\nInterviewer\n: 5\nCandidate\n: How does the system know which 5 suggestions to return?\nInterviewer\n: This is determined by popularity, decided by the historical query frequency.\nCandidate",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 200,
+                    "page_label": "201",
+                    "chunk_id": 765,
+                    "relevance_score": 0.9115268
+                }
+            },
+            {
+                "text": "Interviewer\n: 5\nCandidate\n: How does the system know which 5 suggestions to return?\nInterviewer\n: This is determined by popularity, decided by the historical query frequency.\nCandidate\n: Does the system support spell check?\nInterviewer\n: No, spell check or autocorrect is not supported.\nCandidate\n: Are search queries in English?\nInterviewer\n: Yes. If time allows at the end, we can discuss multi-language support.\nCandidate\n: Do we allow capitalization and special characters?\nInterviewer",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 544.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 200.0,
+                    "page_label": "201",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8262076
+                }
+            },
+            {
+                "text": "Step 1 - Understand the problem and establish design scope\nThe first step to tackle any system design interview question is to ask enough questions to\nclarify requirements. Here is an example of candidate-interviewer interaction:\nCandidate\n: Is the matching only supported at the beginning of a search query or in the\nmiddle as well?\nInterviewer\n: Only at the beginning of a search query.\nCandidate\n: How many autocomplete suggestions should the system return?\nInterviewer\n: 5\nCandidate",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 543.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 200.0,
+                    "page_label": "201",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7360972
+                }
+            },
+            {
+                "text": "Since 5 to 10 autocomplete suggestions are enough for users, \nk\n is a relatively small number.\nIn our specific case, only the top 5 search queries are cached.\nBy caching top search queries at every node, we significantly reduce the time complexity to\nretrieve the top 5 queries. However, this design requires a lot of space to store top queries at\nevery node. Trading space for time is well worth it as fast response time is very important.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 565.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 208.0,
+                    "page_label": "209",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.70950246
+                }
+            },
+            {
+                "text": "up fast enough. An article about Facebook’s autocomplete system [1] reveals that the\nsystem needs to return results within 100 milliseconds. Otherwise it will cause stuttering.\n•\nRelevant: Autocomplete suggestions should be relevant to the search term.\n•\nSorted: Results returned by the system must be sorted by popularity or other ranking\nmodels.\n•",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 200,
+                    "page_label": "201",
+                    "chunk_id": 768,
+                    "relevance_score": 0.69064254
+                }
+            }
+        ]
+    },
+    {
+        "id": "conceptual_01",
+        "question_type": "conceptual",
+        "question": "Explain the tradeoff a distributed key-value store must make when a network partition occurs, according to CAP theorem, and give an example of when each choice is appropriate.",
+        "ground_truth": "When a network partition occurs, a system must choose between consistency and availability (a CA system is not realistic since partitions are unavoidable). A CP system blocks writes on the affected nodes to keep data consistent, which is appropriate for systems like banking that need up-to-date balances even if it means returning errors during a partition. An AP system keeps accepting reads and writes even though it may return stale data, syncing once the partition heals, which suits use cases that prioritize availability over strict consistency.",
+        "retrieved_contexts": [
+            {
+                "text": "inconsistency is resolved.\nHowever, if we choose availability over consistency (AP system), the system keeps accepting\nreads, even though it might return stale data. For writes, \nn1\n and \nn2\n will keep accepting writes,\nand data will be synced to \nn3\n when the network partition is resolved.\nChoosing the right CAP guarantees that fit your use case is an important step in building a\ndistributed key-value store. You can discuss this with your interviewer and design the system\naccordingly.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 247.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 91.0,
+                    "page_label": "92",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.83324325
+                }
+            },
+            {
+                "text": "Distributed key-value store\nA distributed key-value store is also called a distributed hash table, which distributes key-\nvalue pairs across many servers. When designing a distributed system, it is important to\nunderstand CAP (\nC\nonsistency, \nA\nvailability, \nP\nartition Tolerance) theorem.\nCAP theorem\nCAP theorem states it is impossible for a distributed system to simultaneously provide more\nthan two of these three guarantees: consistency, availability, and partition tolerance. Let us",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 239.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 89.0,
+                    "page_label": "90",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.82281643
+                }
+            },
+            {
+                "text": "CAP theorem states that one of the three properties must be sacrificed to support 2 of the 3\nproperties as shown in Figure 6-1.\nNowadays, key-value stores are classified based on the two CAP characteristics they support:\nCP (consistency and partition tolerance) systems\n: a CP key-value store supports\nconsistency and partition tolerance while sacrificing availability.\nAP (availability and partition tolerance) systems\n: an AP key-value store supports",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 241.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 89.0,
+                    "page_label": "90",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.78962326
+                }
+            },
+            {
+                "text": "n1\n, \nn2\n and \nn3\n as shown in Figure 6-\n2.\nIdeal situation\nIn the ideal world, network partition never occurs. Data written to \nn1\n is automatically\nreplicated to \nn2\n and \nn3\n. Both consistency and availability are achieved.\nReal-world distributed systems\nIn a distributed system, partitions cannot be avoided, and when a partition occurs, we must\nchoose between consistency and availability. In Figure 6-3, \nn3\n goes down and cannot\ncommunicate with \nn1\n and \nn2\n. If clients write data to \nn1",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 244.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 90.0,
+                    "page_label": "91",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7830609
+                }
+            },
+            {
+                "text": ": a CP key-value store supports\nconsistency and partition tolerance while sacrificing availability.\nAP (availability and partition tolerance) systems\n: an AP key-value store supports\navailability and partition tolerance while sacrificing consistency.\nCA (consistency and availability) systems\n: a CA key-value store supports consistency and",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 89,
+                    "page_label": "90",
+                    "chunk_id": 339,
+                    "relevance_score": 0.7383674
+                }
+            }
+        ]
+    },
+    {
+        "id": "conceptual_02",
+        "question_type": "conceptual",
+        "question": "Why does the fixed window counter rate-limiting algorithm allow more requests through than intended, and under what conditions does this happen?",
+        "ground_truth": "The fixed window counter algorithm resets its quota at fixed time boundaries, so a burst of traffic clustered around the edge of two adjacent windows can pass more requests than the allowed rate. For example, with a quota of 5 requests per minute, sending 5 requests just before a window boundary and 5 more just after it means 10 requests go through within any one-minute span that straddles the boundary -- twice the intended limit.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows\nmore requests to go through at the edges of a window. The sliding window log algorithm\nfixes the issue. It works as follows:\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 167.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 59.0,
+                    "page_label": "60",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.88387895
+                }
+            },
+            {
+                "text": "Let us use a concrete example to see how it works. In Figure 4-8, the time unit is 1 second\nand the system allows a maximum of 3 requests per second. In each second window, if more\nthan 3 requests are received, extra requests are dropped as shown in Figure 4-8.\nA major problem with this algorithm is that a burst of traffic at the edges of time windows\ncould cause more requests than allowed quota to go through. Consider the following case:",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 165.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 58.0,
+                    "page_label": "59",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.84826964
+                }
+            },
+            {
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 59,
+                    "page_label": "60",
+                    "chunk_id": 237,
+                    "relevance_score": 0.84612054
+                }
+            },
+            {
+                "text": "A major problem with this algorithm is that a burst of traffic at the edges of time windows\ncould cause more requests than allowed quota to go through. Consider the following case:\nIn Figure 4-9, the system allows a maximum of 5 requests per minute, and the available quota",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 58,
+                    "page_label": "59",
+                    "chunk_id": 235,
+                    "relevance_score": 0.83873266
+                }
+            },
+            {
+                "text": "Fixed window counter algorithm\nFixed window counter algorithm works as follows:\n•\nThe algorithm divides the timeline into fix-sized time windows and assign a counter for\neach window.\n•\nEach request increments the counter by one.\n•\nOnce the counter reaches the pre-defined threshold, new requests are dropped until a new\ntime window starts.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 164.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 57.0,
+                    "page_label": "58",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.78766996
+                }
+            }
+        ]
+    },
+    {
+        "id": "conceptual_03",
+        "question_type": "conceptual",
+        "question": "What problem does consistent hashing solve compared to the naive hash(key) % N approach for distributing data across servers?",
+        "ground_truth": "The naive hash(key) % N approach ties key placement directly to the number of servers N, so adding or removing a server changes N and forces most keys to be remapped and redistributed. Consistent hashing places servers and keys on a hash ring instead; a key is assigned to the first server found going clockwise from its position, so adding or removing a server only requires redistributing the small fraction of keys near that server, leaving the rest untouched.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nDistribute data across multiple servers evenly.\n•\nMinimize data movement when nodes are added or removed.\nConsistent hashing discussed in Chapter 5 is a great technique to solve these problems. Let us\nrevisit how consistent hashing works at a high-level.\n•\nFirst, servers are placed on a hash ring. In Figure 6-4, eight servers, represented by \ns0,\ns1, …, s7\n, are placed on the hash ring.\n•\nNext, a key is hashed onto the same ring, and it is stored on the first server encountered",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 250.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 92.0,
+                    "page_label": "93",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8047744
+                }
+            },
+            {
+                "text": "•\nMitigate hotspot key problem. Excessive access to a specific shard could cause server\noverload. Imagine data for Katy Perry, Justin Bieber, and Lady Gaga all end up on the\nsame shard. Consistent hashing helps to mitigate the problem by distributing the data more\nevenly.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 84,
+                    "page_label": "85",
+                    "chunk_id": 321,
+                    "relevance_score": 0.8004425
+                }
+            },
+            {
+                "text": "Consistent hashing\nQuoted from Wikipedia: \"Consistent hashing is a special kind of hashing such that when a\nhash table is re-sized and consistent hashing is used, only\n \nk/\nn\n keys need to be remapped on\naverage, where k is the number of keys, and n is the number of slots. In contrast, in most\ntraditional hash tables, a change in the number of array slots causes nearly all keys to be\nremapped [1]”.\nHash space and hash ring",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 211.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 74.0,
+                    "page_label": "75",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7966724
+                }
+            },
+            {
+                "text": "Two issues in the basic approach\nThe consistent hashing algorithm was introduced by Karger et al. at MIT [1]. The basic steps\nare:\n•\nMap servers and keys on to the ring using a uniformly distributed hash function.\n•\nTo find out which server a key is mapped to, go clockwise from the key position until the\nfirst server on the ring is found.\nTwo problems are identified with this approach. First, it is impossible to keep the same size",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 218.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 78.0,
+                    "page_label": "79",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.72843933
+                }
+            },
+            {
+                "text": "Wrap up\nIn this chapter, we had an in-depth discussion about consistent hashing, including why it is\nneeded and how it works. The benefits of consistent hashing include:\n•\nMinimized keys are redistributed when servers are added or removed.\n•\nIt is easy to scale horizontally because data are more evenly distributed.\n•\nMitigate hotspot key problem. Excessive access to a specific shard could cause server\noverload. Imagine data for Katy Perry, Justin Bieber, and Lady Gaga all end up on the",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 228.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 84.0,
+                    "page_label": "85",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7237783
+                }
+            }
+        ]
+    },
+    {
+        "id": "conceptual_04",
+        "question_type": "conceptual",
+        "question": "Why was WebSocket chosen as the primary communication protocol for the chat system, and does every feature of the chat app need to use it?",
+        "ground_truth": "WebSocket was chosen because it is a bi-directional, persistent connection that lets the server push updates to the client, which is what real-time messaging requires; it also generally works through firewalls since it runs over the same ports (80/443) as HTTP/HTTPS. Not every feature needs it, though -- functionality like sign up, login, and user profile management can still use the traditional HTTP request/response model.",
+        "retrieved_contexts": [
+            {
+                "text": "High-level design\nJust now we mentioned that WebSocket was chosen as the main communication protocol\nbetween the client and server for its bidirectional communication, it is important to note that\neverything else does not have to be WebSocket. In fact, most features (sign up, login, user\nprofile, etc) of a chat application could use the traditional request/response method over\nHTTP. Let us drill in a bit and look at the high-level components of the system.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 497.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 183.0,
+                    "page_label": "184",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.9041778
+                }
+            },
+            {
+                "text": "High-level design\nJust now we mentioned that WebSocket was chosen as the main communication protocol\nbetween the client and server for its bidirectional communication, it is important to note that\neverything else does not have to be WebSocket. In fact, most features (sign up, login, user",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 183,
+                    "page_label": "184",
+                    "chunk_id": 699,
+                    "relevance_score": 0.86520565
+                }
+            },
+            {
+                "text": "•\nWebSocket is suited for real-time bi-directional communication such as a chat app. For",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 258,
+                    "page_label": "259",
+                    "chunk_id": 995,
+                    "relevance_score": 0.83147174
+                }
+            },
+            {
+                "text": "Step 4 - Wrap up\nIn this chapter, we presented a chat system architecture that supports both 1-to-1 chat and\nsmall group chat. WebSocket is used for real-time communication between the client and\nserver. The chat system contains the following components: chat servers for real-time",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 197,
+                    "page_label": "198",
+                    "chunk_id": 752,
+                    "relevance_score": 0.82081443
+                }
+            },
+            {
+                "text": "Step 4 - Wrap up\nIn this chapter, we presented a chat system architecture that supports both 1-to-1 chat and\nsmall group chat. WebSocket is used for real-time communication between the client and\nserver. The chat system contains the following components: chat servers for real-time\nmessaging, presence servers for managing online presence, push notification servers for\nsending push notifications, key-value stores for chat history persistence and API servers for\nother functionalities.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 534.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 197.0,
+                    "page_label": "198",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8001303
+                }
+            }
+        ]
+    },
+    {
+        "id": "conceptual_05",
+        "question_type": "conceptual",
+        "question": "What are the two main problems with the sliding window log algorithm's predecessor, the fixed window counter, and how does the sliding window log fix them at a mechanical level?",
+        "ground_truth": "The fixed window counter's main problem is that traffic bursts at window edges can let through up to twice the allowed number of requests. The sliding window log algorithm fixes this by keeping a log of individual request timestamps (typically in a cache like a Redis sorted set); when a new request arrives, it discards timestamps older than the start of the current rolling window, adds the new timestamp, and accepts the request only if the resulting log size is within the allowed count.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows\nmore requests to go through at the edges of a window. The sliding window log algorithm\nfixes the issue. It works as follows:\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 167.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 59.0,
+                    "page_label": "60",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.907345
+                }
+            },
+            {
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 59,
+                    "page_label": "60",
+                    "chunk_id": 237,
+                    "relevance_score": 0.7960389
+                }
+            },
+            {
+                "text": "requests will not exceed the rate limit.\nCons:\n•\nThe algorithm consumes a lot of memory because even if a request is rejected, its\ntimestamp might still be stored in memory.\nSliding window counter algorithm\nThe sliding window counter algorithm is a hybrid approach that combines the fixed window\ncounter and sliding window log. The algorithm can be implemented by two different\napproaches. We will explain one implementation in this section and provide reference for the",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 172.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 60.0,
+                    "page_label": "61",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.76949626
+                }
+            },
+            {
+                "text": "requests will not exceed the rate limit.\nCons:\n•\nThe algorithm consumes a lot of memory because even if a request is rejected, its\ntimestamp might still be stored in memory.\nSliding window counter algorithm\nThe sliding window counter algorithm is a hybrid approach that combines the fixed window",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 60,
+                    "page_label": "61",
+                    "chunk_id": 244,
+                    "relevance_score": 0.7617867
+                }
+            },
+            {
+                "text": "more requests to go through at the edges of a window. The sliding window log algorithm\nfixes the issue. It works as follows:\n•\nThe algorithm keeps track of request timestamps. Timestamp data is usually kept in\ncache, such as sorted sets of Redis [8].\n•\nWhen a new request comes in, remove all the outdated timestamps. Outdated timestamps",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 59,
+                    "page_label": "60",
+                    "chunk_id": 238,
+                    "relevance_score": 0.72299665
+                }
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_01",
+        "question_type": "multi_document",
+        "question": "How does the key-value store chapter build on the consistent hashing chapter to distribute data, and what does it add on top of the basic consistent hashing algorithm?",
+        "ground_truth": "The key-value store chapter reuses consistent hashing from the earlier chapter as its core data-partitioning technique: servers are placed on a hash ring and each key is stored on the first server encountered going clockwise from the key's position. On top of that, it adds data replication -- after a key is mapped to the ring, the system walks clockwise and replicates the key on the next N unique physical servers it finds, and it also uses virtual nodes so that a server's capacity determines how many positions it occupies on the ring.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nDistribute data across multiple servers evenly.\n•\nMinimize data movement when nodes are added or removed.\nConsistent hashing discussed in Chapter 5 is a great technique to solve these problems. Let us\nrevisit how consistent hashing works at a high-level.\n•\nFirst, servers are placed on a hash ring. In Figure 6-4, eight servers, represented by \ns0,\ns1, …, s7\n, are placed on the hash ring.\n•\nNext, a key is hashed onto the same ring, and it is stored on the first server encountered",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 250.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 92.0,
+                    "page_label": "93",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7222137
+                }
+            },
+            {
+                "text": "get(key)\n and \nput(key,\nvalue)\n.\n•\nA coordinator is a node that acts as a proxy between the client and the key-value store.\n•\nNodes are distributed on a ring using consistent hashing.\n•\nThe system is completely decentralized so adding and moving nodes can be automatic.\n•\nData is replicated at multiple nodes.\n•",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 103,
+                    "page_label": "104",
+                    "chunk_id": 402,
+                    "relevance_score": 0.7070812
+                }
+            },
+            {
+                "text": "Two issues in the basic approach\nThe consistent hashing algorithm was introduced by Karger et al. at MIT [1]. The basic steps\nare:\n•\nMap servers and keys on to the ring using a uniformly distributed hash function.\n•\nTo find out which server a key is mapped to, go clockwise from the key position until the\nfirst server on the ring is found.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 78,
+                    "page_label": "79",
+                    "chunk_id": 307,
+                    "relevance_score": 0.6420735
+                }
+            },
+            {
+                "text": "In Figure 5-8, after a new \nserver 4\n is added, only \nkey0\n needs to be redistributed. \nk1, k2, \nand\nk3 \nremain on the same servers. Let us take a close look at the logic. Before \nserver 4 \nis added,\nkey0\n is stored on \nserver 0\n. Now, \nkey0\n will be stored on \nserver 4\n because \nserver 4\n is the first\nserver it encounters by going clockwise from \nkey0\n’s position on the ring. The other keys are\nnot redistributed based on consistent hashing algorithm.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 216.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 76.0,
+                    "page_label": "77",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.63666946
+                }
+            },
+            {
+                "text": "Wrap up\nIn this chapter, we had an in-depth discussion about consistent hashing, including why it is\nneeded and how it works. The benefits of consistent hashing include:\n•\nMinimized keys are redistributed when servers are added or removed.\n•\nIt is easy to scale horizontally because data are more evenly distributed.\n•\nMitigate hotspot key problem. Excessive access to a specific shard could cause server\noverload. Imagine data for Katy Perry, Justin Bieber, and Lady Gaga all end up on the",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 228.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 84.0,
+                    "page_label": "85",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.63304734
+                }
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_02",
+        "question_type": "multi_document",
+        "question": "Compare how the news feed system and the chat system chapters each get new content to other users -- what mechanism does each use, and how do the two mechanisms differ?",
+        "ground_truth": "The news feed system uses a fanout service that pushes a new post out to each friend's news feed cache when it's published, and a notification service separately alerts friends that new content is available. The chat system instead relies on a persistent, bi-directional WebSocket connection so the server can push new messages directly to connected clients in real time; stateless request/response services (over regular HTTP) are reserved for non-messaging features like login and profile management.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the\ncache for fast retrieval.\n•\nNotification service: inform friends that new content is available and send out push\nnotifications.\nNewsfeed building\nIn this section, we discuss how news feed is built behind the scenes. Figure 11-3 shows the\nhigh-level design:",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 168,
+                    "page_label": "169",
+                    "chunk_id": 645,
+                    "relevance_score": 0.7436151
+                }
+            },
+            {
+                "text": "We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them.\nSince fetching the news feed fast is crucial, we use a push model for the majority of users.\nFor celebrities or users who have many friends/followers, we let followers pull news content",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 171,
+                    "page_label": "172",
+                    "chunk_id": 655,
+                    "relevance_score": 0.6839264
+                }
+            },
+            {
+                "text": "In Figure 12-13, user A has two devices: a phone and a laptop. When User A logs in to the\nchat app with her phone, it establishes a WebSocket connection with Chat server 1. Similarly,\nthere is a connection between the laptop and Chat server 1.\nEach device maintains a variable called \ncur_max_message_id\n, which keeps track of the latest\nmessage ID on the device. Messages that satisfy the following two conditions are considered\nas news messages:\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 521.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 191.0,
+                    "page_label": "192",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.596057
+                }
+            },
+            {
+                "text": "cache for fast retrieval.\n•\nNotification service: inform friends that new content is available and send out push\nnotifications.\nNewsfeed building\nIn this section, we discuss how news feed is built behind the scenes. Figure 11-3 shows the\nhigh-level design:",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 460.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 168.0,
+                    "page_label": "169",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.5866176
+                }
+            },
+            {
+                "text": "not waste computing resources on them.\n•\nData is not pushed to friends so there is no hotkey problem.\nCons:\n•\nFetching the news feed is slow as the news feed is not pre-computed.\nWe adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them.\nSince fetching the news feed fast is crucial, we use a push model for the majority of users.\nFor celebrities or users who have many friends/followers, we let followers pull news content",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 466.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 171.0,
+                    "page_label": "172",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.5866176
+                }
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_03",
+        "question_type": "multi_document",
+        "question": "The unique ID generator chapter lists several approaches to generating IDs across distributed systems. How might the URL shortener chapter's need for short, unique codes relate to those approaches, and which one would be least suitable and why?",
+        "ground_truth": "The unique ID generator chapter presents multi-master replication, UUID, ticket server, and the Twitter snowflake approach as ways to generate unique IDs in a distributed system -- the same underlying problem the URL shortener faces when it needs to generate a unique short code for every long URL, at a scale of 100 million URLs per day. UUID would be among the least suitable for this case because it is a 128-bit value, which produces a much longer identifier than the short, compact code a URL shortener wants to expose to users.",
+        "retrieved_contexts": [
+            {
+                "text": "CHAPTER 7: DESIGN A UNIQUE ID GENERATOR IN\nDISTRIBUTED SYSTEMS\nIn this chapter, you are asked to design a unique ID generator in distributed systems. Your\nfirst thought might be to use a primary key with the \nauto_increment\n attribute in a traditional\ndatabase. However, \nauto_increment\n does not work in a distributed environment because a",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 109,
+                    "page_label": "110",
+                    "chunk_id": 413,
+                    "relevance_score": 0.77635175
+                }
+            },
+            {
+                "text": "CHAPTER 7: DESIGN A UNIQUE ID GENERATOR IN\nDISTRIBUTED SYSTEMS\nIn this chapter, you are asked to design a unique ID generator in distributed systems. Your\nfirst thought might be to use a primary key with the \nauto_increment\n attribute in a traditional\ndatabase. However, \nauto_increment\n does not work in a distributed environment because a\nsingle database server is not large enough and generating unique IDs across multiple\ndatabases with minimal delay is challenging.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 296.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 109.0,
+                    "page_label": "110",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.7428697
+                }
+            },
+            {
+                "text": "•\nSave ID, shortURL, and longURL to the database as shown in Table 8-4.\nThe distributed unique ID generator is worth mentioning. Its primary function is to generate\nglobally unique IDs, which are used for creating shortURLs. In a highly distributed",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 346.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 127.0,
+                    "page_label": "128",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.73761207
+                }
+            },
+            {
+                "text": "Step 4 - Wrap up\nIn this chapter, we discussed different approaches to design a unique ID generator: multi-\nmaster replication, UUID, ticket server, and Twitter snowflake-like unique ID generator. We\nsettle on snowflake as it supports all our use cases and is scalable in a distributed\nenvironment.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 116,
+                    "page_label": "117",
+                    "chunk_id": 439,
+                    "relevance_score": 0.73685527
+                }
+            },
+            {
+                "text": "This is discussed in “Chapter 7: Design a unique ID generator in a distributed system”.\nThe final approach is to use local sequence number generator. Local means IDs are only\nunique within a group. The reason why local IDs work is that maintaining message sequence",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 188,
+                    "page_label": "189",
+                    "chunk_id": 723,
+                    "relevance_score": 0.70869666
+                }
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_04",
+        "question_type": "multi_document",
+        "question": "Both the rate limiter chapter and the search autocomplete chapter deal with a database or cache becoming a bottleneck under high query volume. Summarize how each chapter frames that bottleneck problem.",
+        "ground_truth": "In the rate limiter chapter, the bottleneck concern is about where and how request counts are tracked in real time -- for example, the sliding window log algorithm's per-request timestamp logging is kept in a fast cache like Redis specifically to avoid the overhead of hitting a database on every request. In the search autocomplete chapter, the bottleneck concern is about serving top-k query suggestions: running a SQL query against a frequency table works for small data sets, but as the data set grows large, querying the database directly for the top suggestions becomes a bottleneck that needs further optimization.",
+        "retrieved_contexts": [
+            {
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 50,
+                    "page_label": "51",
+                    "chunk_id": 197,
+                    "relevance_score": 0.63304734
+                }
+            },
+            {
+                "text": "larger than the limit, the request is disallowed.\nWhere shall we store counters? Using the database is not a good idea due to slowness of disk\naccess. In-memory cache is chosen because it is fast and supports time-based expiration\nstrategy. For instance, Redis [11] is a popular option to implement rate limiting. It is an in-\nmemory store that offers two commands: INCR and EXPIRE.\n•\nINCR: It increases the stored counter by 1.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 178.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 61.0,
+                    "page_label": "62",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.62758607
+                }
+            },
+            {
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the\nrate limiter, all the excess calls are blocked. Here are a few examples:\n•\nA user can write no more than 2 posts per second.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 139.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6257583
+                }
+            },
+            {
+                "text": "about rate limiting, refer to “Chapter 4: Design a rate limiter”.\n•\nWeb server scaling: Since the web tier is stateless, it is easy to scale the web tier by\nadding or removing web servers.\n•\nDatabase scaling: Database replication and sharding are common techniques.\n•\nAnalytics: Data is increasingly important for business success. Integrating an analytics\nsolution to the URL shortener could help to answer important questions like how many",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 350.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 129.0,
+                    "page_label": "130",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.62392694
+                }
+            },
+            {
+                "text": "•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device.\nIn this chapter, you are asked to design a rate limiter. Before starting the design, we first look\nat the benefits of using an API rate limiter:\n•\nPrevent resource starvation caused by Denial of Service (DoS) attack [1]. Almost all",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 140.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6091522
+                }
+            }
+        ]
+    },
+    {
+        "id": "terminology_01",
+        "question_type": "terminology",
+        "question": "Define 'virtual nodes' as used in the consistent hashing and key-value store chapters, and explain the heterogeneity property they support.",
+        "ground_truth": "Virtual nodes are multiple positions on the hash ring that represent a single physical server, rather than each server occupying just one point on the ring. They support heterogeneity by letting the number of virtual nodes assigned to a server be proportional to that server's capacity, so higher-capacity servers get more virtual nodes and thus a larger share of the key space.",
+        "retrieved_contexts": [
+            {
+                "text": "Second, it is possible to have a non-uniform key distribution on the ring. For instance, if\nservers are mapped to positions listed in Figure 5-11, most of the keys are stored on \nserver 2\n.\nHowever, \nserver 1\n and \nserver 3\n have no data.\nA technique called virtual nodes or replicas is used to solve these problems.\nVirtual nodes\nA virtual node refers to the real node, and each server is represented by multiple virtual nodes\non the ring. In Figure 5-12, both \nserver 0\n and \nserver 1",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 220.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 79.0,
+                    "page_label": "80",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8182145
+                }
+            },
+            {
+                "text": "load.\nHeterogeneity:\n the number of virtual nodes for a server is proportional to the server capacity.\nFor example, servers with higher capacity are assigned with more virtual nodes.\nData replication\nTo achieve high availability and reliability, data must be replicated asynchronously over \nN\nservers, where \nN\n is a configurable parameter. These \nN \nservers are chosen using the following\nlogic: after a key is mapped to a position on the hash ring, walk clockwise from that position",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 252.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 93.0,
+                    "page_label": "94",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.80538744
+                }
+            },
+            {
+                "text": "arbitrarily chosen; and in real-world systems, the number of virtual nodes is much larger.\nInstead of using \ns0\n, we have \ns0_0, s0_1\n, and s0_2 to represent \nserver 0\n on the ring. Similarly,\ns1_0, s1_1\n, and \ns1_2\n represent server 1 on the ring. With virtual nodes, each server is\nresponsible for multiple partitions. Partitions (edges) with label \ns0\n are managed by server 0.\nOn the other hand, partitions with label \ns1\n are managed by \nserver 1\n.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 222.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 80.0,
+                    "page_label": "81",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6685341
+                }
+            },
+            {
+                "text": "Consistent hashing\nQuoted from Wikipedia: \"Consistent hashing is a special kind of hashing such that when a\nhash table is re-sized and consistent hashing is used, only\n \nk/\nn\n keys need to be remapped on\naverage, where k is the number of keys, and n is the number of slots. In contrast, in most\ntraditional hash tables, a change in the number of array slots causes nearly all keys to be\nremapped [1]”.\nHash space and hash ring",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 211.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 74.0,
+                    "page_label": "75",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.57138395
+                }
+            },
+            {
+                "text": "and choose the first \nN\n servers on the ring to store data copies. In Figure 6-5 (\nN = 3\n), \nkey0\n is\nreplicated at \ns1, s2,\n and \ns3\n.\nWith virtual nodes, the first \nN\n nodes on the ring may be owned by fewer than \nN\n physical\nservers. To avoid this issue, we only choose unique servers while performing the clockwise\nwalk logic.\nNodes in the same data center often fail at the same time due to power outages, network",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 253.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 93.0,
+                    "page_label": "94",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.56563467
+                }
+            }
+        ]
+    },
+    {
+        "id": "terminology_02",
+        "question_type": "terminology",
+        "question": "What is the 'URL Frontier' component in the web crawler design, and where does it sit in the crawling pipeline?",
+        "ground_truth": "The URL Frontier is the component that holds URLs waiting to be downloaded -- seed URLs are added to it first, and the HTML Downloader then fetches a list of URLs from it to begin the download and parsing pipeline.",
+        "retrieved_contexts": [
+            {
+                "text": "Another way is to choose seed URLs based on topics; for example, we can divide URL space\ninto shopping, sports, healthcare, etc. Seed URL selection is an open-ended question. You are\nnot expected to give the perfect answer. Just think out loud.\nURL Frontier\nMost modern web crawlers split the crawl state into two: to be downloaded and already\ndownloaded. The component that stores URLs to be downloaded is called the URL Frontier.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 367.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 135.0,
+                    "page_label": "136",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.86884344
+                }
+            },
+            {
+                "text": "Step 1: Add seed URLs to the URL Frontier\nStep 2: HTML Downloader fetches a list of URLs from URL Frontier.\nStep 3: HTML Downloader gets IP addresses of URLs from DNS resolver and starts\ndownloading.\nStep 4: Content Parser parses HTML pages and checks if pages are malformed.\nStep 5: After content is parsed and validated, it is passed to the “Content Seen?” component.\nStep 6: “Content Seen” component checks if a HTML page is already in the storage.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 375.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 138.0,
+                    "page_label": "139",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.83767307
+                }
+            },
+            {
+                "text": "•\nPrioritizer: It takes URLs as input and computes the priorities.\n•\nQueue f1 to fn: Each queue has an assigned priority. Queues with high priority are\nselected with higher probability.\n•\nQueue selector: Randomly choose a queue with a bias towards queues with higher\npriority.\nFigure 9-8 presents the URL frontier design, and it contains two modules:\n•\nFront queues: manage prioritization\n•\nBack queues: manage politeness",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 388.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 142.0,
+                    "page_label": "143",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.82423574
+                }
+            },
+            {
+                "text": "•\nStandard BFS does not take the priority of a URL into consideration. The web is large\nand not every page has the same level of quality and importance. Therefore, we may want\nto prioritize URLs according to their page ranks, web traffic, update frequency, etc.\nURL frontier\nURL frontier helps to address these problems\n. A URL frontier is a data structure that stores\nURLs to be downloaded. The URL frontier is an important component to ensure politeness,",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 381.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 140.0,
+                    "page_label": "141",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.81053895
+                }
+            },
+            {
+                "text": "Step 10: “URL Seen” component checks if a URL is already in the storage, if yes, it is\nprocessed before, and nothing needs to be done.\nStep 11: If a URL has not been processed before, it is added to the URL Frontier.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 377.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 138.0,
+                    "page_label": "139",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.79824966
+                }
+            }
+        ]
+    },
+    {
+        "id": "terminology_03",
+        "question_type": "terminology",
+        "question": "In the news feed system, what does 'fanout' refer to?",
+        "ground_truth": "Fanout refers to the process, handled by the fanout service, of pushing a newly published post out to the news feed caches of the user's friends, rather than each friend's client having to pull and assemble the feed on demand.",
+        "retrieved_contexts": [
+            {
+                "text": "Only users signed in with valid \nauth_token\n are allowed to make posts. The system limits the\nnumber of posts a user can make within a certain period, vital to prevent spam and abusive\ncontent.\nFanout service\nFanout is the process of delivering a post to all friends. Two types of fanout models are:\nfanout on write (also called push model) and fanout on read (also called pull model). Both\nmodels have pros and cons. We explain their workflows and explore the best approach to\nsupport our system.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 463.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 171.0,
+                    "page_label": "172",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.8423969
+                }
+            },
+            {
+                "text": "•\nUser: a user can view news feeds on a browser or mobile app. A user makes a post with\ncontent “Hello” through API:\n/v1/me/feed?content=Hello&auth_token={auth_token}\n•\nLoad balancer: distribute traffic to web servers.\n•\nWeb servers: web servers redirect traffic to different internal services.\n•\nPost service: persist post in the database and cache.\n•\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the\ncache for fast retrieval.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 459.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 168.0,
+                    "page_label": "169",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.79919165
+                }
+            },
+            {
+                "text": "them are slow and time consuming. It is called hotkey problem.\n•\nFor inactive users or those rarely log in, pre-computing news feeds waste computing\nresources.\nFanout on read\n. The news feed is generated during read time. This is an on-demand model.\nRecent posts are pulled when a user loads her home page.\nPros:\n•\nFor inactive users or those who rarely log in, fanout on read works better because it will\nnot waste computing resources on them.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 465.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 171.0,
+                    "page_label": "172",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.77635175
+                }
+            },
+            {
+                "text": "•\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the\ncache for fast retrieval.\n•\nNotification service: inform friends that new content is available and send out push\nnotifications.\nNewsfeed building\nIn this section, we discuss how news feed is built behind the scenes. Figure 11-3 shows the\nhigh-level design:",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 168,
+                    "page_label": "169",
+                    "chunk_id": 645,
+                    "relevance_score": 0.7681076
+                }
+            },
+            {
+                "text": "could selectively share information with specific friends or hide it from other people.\n3. Send friends list and new post ID to the message queue.\n4. Fanout workers fetch data from the message queue and store news feed data in the news\nfeed cache. You can think of the news feed cache as a \n<post_id, user_id>\n mapping table.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 172,
+                    "page_label": "173",
+                    "chunk_id": 659,
+                    "relevance_score": 0.7567892
+                }
+            }
+        ]
+    },
+    {
+        "id": "terminology_04",
+        "question_type": "terminology",
+        "question": "What is 'multi-master replication' as an approach to generating unique IDs, and what is its main drawback?",
+        "ground_truth": "Multi-master replication generates unique IDs using each database's auto_increment feature, but instead of incrementing the next ID by 1, it increments by k, where k is the number of database servers in use, so IDs generated on different servers don't collide. Its main drawback is that it doesn't scale well across multiple data centers, IDs don't reliably increase with time across servers, and it handles servers being added or removed poorly.",
+        "retrieved_contexts": [
+            {
+                "text": "Step 2 - Propose high-level design and get buy-in\nMultiple options can be used to generate unique IDs in distributed systems. The options we\nconsidered are:\n•\nMulti-master replication\n•\nUniversally unique identifier (UUID)\n•\nTicket server\n•\nTwitter snowflake approach\nLet us look at each of them, how they work, and the pros/cons of each option.\nMulti-master replication\nAs shown in Figure 7-2, the first approach is multi-master replication.\nThis approach uses the databases’ \nauto_incremen\nt",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 301.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 111.0,
+                    "page_label": "112",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.88267076
+                }
+            },
+            {
+                "text": "This approach uses the databases’ \nauto_incremen\nt\n feature. Instead of increasing the next ID\nby 1, we increase it by \nk, \nwhere \nk\n is the number of database servers in use. As illustrated in\nFigure 7-2, next ID to be generated is equal to the previous ID in the same server plus 2. This\nsolves some scalability issues because IDs can scale with the number of database servers.\nHowever, this strategy has some major drawbacks:\n•\nHard to scale with multiple data centers\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 302.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 111.0,
+                    "page_label": "112",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.79919165
+                }
+            },
+            {
+                "text": "Step 4 - Wrap up\nIn this chapter, we discussed different approaches to design a unique ID generator: multi-\nmaster replication, UUID, ticket server, and Twitter snowflake-like unique ID generator. We\nsettle on snowflake as it supports all our use cases and is scalable in a distributed\nenvironment.\nIf there is extra time at the end of the interview, here are a few additional talking points:\n•\nClock synchronization. In our design, we assume ID generation servers have the same",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 316.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 116.0,
+                    "page_label": "117",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.787016
+                }
+            },
+            {
+                "text": "•\nHard to scale with multiple data centers\n•\nIDs do not go up with time across multiple servers.\n•\nIt does not scale well when a server is added or removed.\nUUID\nA UUID is another easy way to obtain unique IDs. UUID is a 128-bit number used to identify\ninformation in computer systems. UUID has a very low probability of getting collusion.\nQuoted from Wikipedia, “after generating 1 billion UUIDs every second for approximately",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 303.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 111.0,
+                    "page_label": "112",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6456563
+                }
+            },
+            {
+                "text": "In this design, each web server contains an ID generator, and a web server is responsible for\ngenerating IDs independently.\nPros:\n•\nGenerating UUID is simple. No coordination between servers is needed so there will not\nbe any synchronization issues.\n•\nThe system is easy to scale because each web server is responsible for generating IDs\nthey consume. ID generator can easily scale with web servers.\nCons:\n•\nIDs are 128 bits long, but our requirement is 64 bits.\n•\nIDs do not go up with time.\n•",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 305.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 112.0,
+                    "page_label": "113",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.5904014
+                }
+            }
+        ]
+    },
+    {
+        "id": "out_of_context_01",
+        "question_type": "out_of_context",
+        "question": "What is the time complexity of the quicksort algorithm in the average and worst cases?",
+        "ground_truth": "This information is not covered in the book. The book is a system design interview guide and does not discuss sorting algorithm complexity analysis; a well-behaved RAG system should decline to answer or state that the corpus does not contain this information rather than fabricating an answer.",
+        "retrieved_contexts": [
+            {
+                "text": "The time complexity of this algorithm is the sum of time spent on each step mentioned above:\nO(p) + O(c) + O(clogc)\nThe above algorithm is straightforward. However, it is too slow because we need to traverse\nthe entire trie to get top \nk\n results in the worst-case scenario. Below are two optimizations:\n1. Limit the max length of a prefix",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 208,
+                    "page_label": "209",
+                    "chunk_id": 792,
+                    "relevance_score": 0.3153985
+                }
+            },
+            {
+                "text": "The time complexity of this algorithm is the sum of time spent on each step mentioned above:\nO(p) + O(c) + O(clogc)\nThe above algorithm is straightforward. However, it is too slow because we need to traverse\nthe entire trie to get top \nk\n results in the worst-case scenario. Below are two optimizations:\n1. Limit the max length of a prefix\n2. Cache top search queries at each node\nLet us look at these optimizations one by one.\nLimit the max length of a prefix",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 563.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 208.0,
+                    "page_label": "209",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.28585017
+                }
+            },
+            {
+                "text": "O(c)\n3. Sort the children and get top \nk\n. Time complexity: \nO(clogc)\nLet us use an example as shown in Figure 13-7 to explain the algorithm. Assume \nk\n equals to\n2 and a user types “tr” in the search box. The algorithm works as follows:\n•\nStep 1: Find the prefix node “tr”.\n•\nStep 2: Traverse the subtree to get all valid children. In this case, nodes [tree: 10], [true:\n35], [try: 29] are valid.\n•\nStep 3: Sort the children and get top 2. [true: 35] and [try: 29] are the top 2 queries with",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 561.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 207.0,
+                    "page_label": "208",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.28267118
+                }
+            },
+            {
+                "text": "Let us revisit the time complexity of the algorithm after applying those two optimizations:\n1. Find the prefix node. Time complexity: \nO(1)\n2. Return top \nk\n. Since top \nk\n queries are cached, the time complexity for this step is \nO(1)\n.\nAs the time complexity for each of the steps is reduced to \nO(1)\n, our algorithm takes only\nO(1\n)",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 209,
+                    "page_label": "210",
+                    "chunk_id": 797,
+                    "relevance_score": 0.2404891
+                }
+            },
+            {
+                "text": "Let us revisit the time complexity of the algorithm after applying those two optimizations:\n1. Find the prefix node. Time complexity: \nO(1)\n2. Return top \nk\n. Since top \nk\n queries are cached, the time complexity for this step is \nO(1)\n.\nAs the time complexity for each of the steps is reduced to \nO(1)\n, our algorithm takes only\nO(1\n)\n \nto fetch top \nk\n queries.\nData gathering service\nIn our previous design, whenever a user types a search query, data is updated in real-time.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 567.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 209.0,
+                    "page_label": "210",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.20535995
+                }
+            }
+        ]
+    },
+    {
+        "id": "out_of_context_02",
+        "question_type": "out_of_context",
+        "question": "How should I design an elevator scheduling system for a high-rise building?",
+        "ground_truth": "This information is not covered in the book. None of the sixteen chapters address elevator systems; the corpus covers topics like rate limiters, consistent hashing, key-value stores, unique ID generation, URL shorteners, web crawlers, notification systems, news feeds, chat systems, search autocomplete, YouTube, and Google Drive. A well-behaved RAG system should indicate this is out of scope rather than inventing a design.",
+        "retrieved_contexts": [
+            {
+                "text": "which designs will meet your requirements” [1].\nYou need to have a good sense of scalability basics to effectively carry out back-of-the-\nenvelope estimation. The following concepts should be well understood: power of two [2],\nlatency numbers every programmer should know, and availability numbers.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 90.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 33.0,
+                    "page_label": "34",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.3680422
+                }
+            },
+            {
+                "text": "While multiple users are editing the same document at the same, it is challenging to keep the\ndocument synchronized. Interested readers should refer to the reference material [4] [5].\nHigh-level design\nFigure 15-10 illustrates the proposed high-level design. Let us examine each component of\nthe system.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 688.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 251.0,
+                    "page_label": "252",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.3644156
+                }
+            },
+            {
+                "text": "shows an example of events that might be tracked for analytics purposes.\nUpdated design\nPutting everything together, Figure 10-14 shows the updated notification system design.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 161,
+                    "page_label": "162",
+                    "chunk_id": 624,
+                    "relevance_score": 0.33598238
+                }
+            },
+            {
+                "text": "Step 1 - Understand the problem and establish design scope\nBuilding a scalable system that sends out millions of notifications a day is not an easy task. It\nrequires a deep understanding of the notification ecosystem. The interview question is\npurposely designed to be open-ended and ambiguous, and it is your responsibility to ask\nquestions to clarify the requirements.\nCandidate\n: What types of notifications does the system support?\nInterviewer\n: Push notification, SMS message, and email.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 414.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 151.0,
+                    "page_label": "152",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.31878197
+                }
+            },
+            {
+                "text": "The system design interview simulates real-life problem solving where two co-workers\ncollaborate on an ambiguous problem and come up with a solution that meets their goals. The\nproblem is open-ended, and there is no perfect answer. The final design is less important",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 41,
+                    "page_label": "42",
+                    "chunk_id": 152,
+                    "relevance_score": 0.3086902
+                }
+            }
+        ]
+    },
+    {
+        "id": "out_of_context_03",
+        "question_type": "out_of_context",
+        "question": "What is Anthropic's current pricing for the Claude API?",
+        "ground_truth": "This information is not covered in the book, and it also would not be current even if it were, since the book's contents predate any pricing information. A well-behaved RAG system should decline to answer from this corpus.",
+        "retrieved_contexts": [
+            {
+                "text": "•\nUsing this formula, we get 3 + 5 * 0.7% = 6.5 request. Depending on the use case, the\nnumber can either be rounded up or down. In our example, it is rounded down to 6.\nSince the rate limiter allows a maximum of 7 requests per minute, the current request can go\nthrough. However, the limit will be reached after receiving one more request.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 61,
+                    "page_label": "62",
+                    "chunk_id": 248,
+                    "relevance_score": 0.23482752
+                }
+            },
+            {
+                "text": "•\nTotal space allocated: 50 million * 10 GB = 500 Petabyte\n•\nQPS for upload API: 10 million * 2 uploads / 24 hours / 3600 seconds = ~ 240\n•\nPeak QPS = QPS * 2 = 480",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 672.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 246.0,
+                    "page_label": "247",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.1857108
+                }
+            },
+            {
+                "text": "works.\nAssume the rate limiter allows a maximum of 7 requests per minute, and there are 5 requests\nin the previous minute and 3 in the current minute. For a new request that arrives at a 30%\nposition in the current minute, the number of requests in the rolling window is calculated\nusing the following formula:\n•\nRequests in current window \n+",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 60,
+                    "page_label": "61",
+                    "chunk_id": 246,
+                    "relevance_score": 0.17872643
+                }
+            },
+            {
+                "text": "APIs published by large tech companies enforce some form of rate limiting. For example,\nTwitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 141.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 50.0,
+                    "page_label": "51",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.13920905
+                }
+            },
+            {
+                "text": "•\nHow many users does the product have?\n•\nHow fast does the company anticipate to scale up? What are the anticipated scales in 3\nmonths, 6 months, and a year?\n•\nWhat is the company’s technology stack? What existing services you might leverage to\nsimplify the design?\nExample",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 42,
+                    "page_label": "43",
+                    "chunk_id": 166,
+                    "relevance_score": 0.13734724
+                }
+            }
+        ]
+    },
+    {
+        "id": "out_of_context_04",
+        "question_type": "out_of_context",
+        "question": "What are the ACID properties in relational database transactions?",
+        "ground_truth": "This information is not covered in the book. The book discusses non-relational key-value stores and their CAP-theorem tradeoffs, but it does not define or discuss ACID transaction properties; a well-behaved RAG system should indicate the corpus does not address this rather than answering from general knowledge as if it were sourced from the book.",
+        "retrieved_contexts": [
+            {
+                "text": "Achieving strong consistency in a relational database is easy because it maintains the ACID\n(Atomicity, Consistency, Isolation, Durability) properties [9]. However, NoSQL databases do\nnot support ACID properties by default. ACID properties must be programmatically",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 255,
+                    "page_label": "256",
+                    "chunk_id": 978,
+                    "relevance_score": 0.74062485
+                }
+            },
+            {
+                "text": "replicas might have different data. To achieve strong consistency, we must ensure the\nfollowing:\n•\nData in cache replicas and the master is consistent.\n•\nInvalidate caches on database write to ensure cache and database hold the same value.\nAchieving strong consistency in a relational database is easy because it maintains the ACID\n(Atomicity, Consistency, Isolation, Durability) properties [9]. However, NoSQL databases do",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 699.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 255.0,
+                    "page_label": "256",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.6420735
+                }
+            },
+            {
+                "text": "not support ACID properties by default. ACID properties must be programmatically\nincorporated in synchronization logic. In our design, we choose relational databases because\nthe ACID is natively supported.\nMetadata database\nFigure 15-13 shows the database schema design. Please note this is a highly simplified\nversion as it only includes the most important tables and interesting fields.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 700.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 255.0,
+                    "page_label": "256",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.5922893
+                }
+            },
+            {
+                "text": "incorporated in synchronization logic. In our design, we choose relational databases because\nthe ACID is natively supported.\nMetadata database\nFigure 15-13 shows the database schema design. Please note this is a highly simplified\nversion as it only includes the most important tables and interesting fields.",
+                "metadata": {
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "author": "Alex Xu",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "total_pages": 269,
+                    "page": 255,
+                    "page_label": "256",
+                    "chunk_id": 979,
+                    "relevance_score": 0.42021888
+                }
+            },
+            {
+                "text": "establish a few definitions.\nConsistency\n: consistency means all clients see the same data at the same time no matter\nwhich node they connect to.\nAvailability: \navailability means any client which requests data gets a response even if some\nof the nodes are down.\nPartition Tolerance: \na partition indicates a communication break between two nodes.\nPartition tolerance means the system continues to operate despite network partitions.",
+                "metadata": {
+                    "author": "Alex Xu",
+                    "chunk_id": 240.0,
+                    "creationdate": "2020-10-16T23:12:01+00:00",
+                    "creator": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "page": 89.0,
+                    "page_label": "90",
+                    "producer": "calibre 3.9.0 [https://calibre-ebook.com]",
+                    "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                    "title": "System Design Interview – An insider's guide, Second Edition: Step by Step Guide, Tips and 15 System Design Interview Questions with Detailed Solutions",
+                    "total_pages": 269.0,
+                    "relevance_score": 0.40131235
+                }
+            }
+        ]
+    }
+]

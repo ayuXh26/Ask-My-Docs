@@ -1,0 +1,676 @@
+[
+    {
+        "id": "factual_01",
+        "question_type": "factual",
+        "question": "According to the book, how many tweets is a user allowed to post on Twitter within a 3-hour window?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "A user can post up to 300 tweets within a three‑hour window according to the book [1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "abc5be124344f9e2caa3efe9b27721f9004a45f12cc5ac4d9a1c5925cd58b666",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "5f0795eb4c3e34bc8d3808a60995eea6b3adf556d81906d338af69cf92e63a71",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "rate limiter, all the excess calls are blocked. Here are a few examples:\n•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "a6daa98986a7fea356bc32cf7ae8e2b2d6867f939b7b2b08eac592b785581c18",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 61,
+                "text": "only 0.003% of requests are wrongly allowed or rate limited among 400 million requests.\nHigh-level architecture\nThe basic idea of rate limiting algorithms is simple. At the high-level, we need a counter to\nkeep track of how many requests are sent from the same user, IP address, etc. If the counter is"
+            }
+        ]
+    },
+    {
+        "id": "factual_02",
+        "question_type": "factual",
+        "question": "What is Google Docs API's default rate limit for read requests, as mentioned in the rate limiter chapter?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "Google Docs APIs allow 300 read requests per user every 60 seconds as the default limit[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "abc5be124344f9e2caa3efe9b27721f9004a45f12cc5ac4d9a1c5925cd58b666",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50,
+                "text": "Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "f239f10b27f26f977a18577dbd5ce6161c764a7200150c1c7eb88f4b14c52915",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 61,
+                "text": "•\nUsing this formula, we get 3 + 5 * 0.7% = 6.5 request. Depending on the use case, the\nnumber can either be rounded up or down. In our example, it is rounded down to 6.\nSince the rate limiter allows a maximum of 7 requests per minute, the current request can go\nthrough. However, the limit will be reached after receiving one more request."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "ff139d1d21bdee73841ab1bf486e6b3cf8bb07d1d5f8dcc20b16db1454bfd778",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50,
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the"
+            }
+        ]
+    },
+    {
+        "id": "factual_03",
+        "question_type": "factual",
+        "question": "In the unique ID generator design interview, how many bits must the generated IDs fit into, and what generation throughput is required?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The design calls for IDs that fit into a **64‑bit** value, and the system must be capable of generating **at least 10,000 unique IDs per second**[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "115b5d119d3ef72bc90fdc302c15d9f6392ad997b59d63b0d29bbf64f27032e9",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 110,
+                "text": "understand the requirements and clarify ambiguities. For this interview question, the\nrequirements are listed as follows:\n•\nIDs must be unique.\n•\nIDs are numerical values only.\n•\nIDs fit into 64-bit.\n•\nIDs are ordered by date.\n•\nAbility to generate over 10,000 unique IDs per second."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "fd07f081b69ca1d483e98ac6872313e88bbc8aca877dfd97b58926b16a581223",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 110,
+                "text": "Interviewer\n: Yes, that is correct.\nCandidate\n: What is the ID length requirement?\nInterviewer\n: IDs should fit into 64-bit.\nCandidate\n: What is the scale of the system?\nInterviewer\n: The system should be able to generate 10,000 IDs per second.\nAbove are some of the sample questions that you can ask your interviewer. It is important to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "d54b4d704aeb4df118547d8d15c4a2e6a422d57630ce4391a5803d5c05768c19",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 115.0,
+                "text": "support a maximum of 4096 new IDs per millisecond."
+            }
+        ]
+    },
+    {
+        "id": "factual_04",
+        "question_type": "factual",
+        "question": "In the URL shortener chapter, what is the assumed daily volume of URLs generated, and what characters are allowed in the shortened URL?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The interview assumes that **about 100 million URLs are generated each day**, and the shortened URL may consist of **digits 0‑9, lowercase letters a‑z, and uppercase letters A‑Z**[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "28f54ade7e0811ae318608b39b5204d1109010a510272e3b62d06b28a9a0416a",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 119,
+                "text": ": What is the traffic volume?\nInterviewer\n: 100 million URLs are generated per day.\nCandidate\n: How long is the shortened URL?\nInterviewer\n: As short as possible.\nCandidate\n: What characters are allowed in the shortened URL?\nInterviewer\n: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-\nZ).\nCandidate"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "497ba4fe9c0a8d2bc8aee43f9c86538f5ae97d7c3f716cde4954a6ff1b0ecc31",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 123.0,
+                "text": "id\n, \nshortURL, longURL\n.\nHash function\nHash function is used to hash a long URL to a short URL, also known as \nhashValue\n.\nHash value length\nThe \nhashValue\n consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62\npossible characters. To figure out the length of \nhashValue\n, find the smallest \nn\n such that \n62^n\n≥ 365 billion"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "e8095b30f3d6e30237d39a260c404d50dd5b3020e96758678638c286d7b7910f",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 200.0,
+                "text": "•\nAssume 10 million daily active users (DAU).\n•\nAn average person performs 10 searches per day.\n•\n20 bytes of data per query string:\n•\nAssume we use ASCII character encoding. 1 character = 1 byte\n•\nAssume a query contains 4 words, and each word contains 5 characters on average.\n•\nThat is 4 x 5 = 20 bytes per query.\n•"
+            }
+        ]
+    },
+    {
+        "id": "factual_05",
+        "question_type": "factual",
+        "question": "What are the scale requirements given for the chat system design -- daily active users and maximum group chat size?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The design is required to handle **50 million daily active users (DAU)** and to support **group chats of up to 100 members**[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "758fdf5fd4f84c1b3495196943dc7ed83d35567a22e75f03bbec6a5a9a629b8e",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 178,
+                "text": "Interviewer\n: It should support 50 million daily active users (DAU).\nCandidate\n: For group chat, what is the group member limit?\nInterviewer\n: A maximum of 100 people\nCandidate\n: What features are important for the chat app? Can it support attachment?\nInterviewer\n: 1 on 1 chat, group chat, online indicator. The system only supports text\nmessages."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "ad346ea917bcf6554af5e8ff323a79f9bea9b44c7376ff51d6a57de2f269d9af",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 178.0,
+                "text": "same time.\n•\nPush notifications\nIt is also important to agree on the design scale. We will design a system that supports 50\nmillion DAU."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "86d83b1f3d846b8104d3ad8f4a1585b9809ebb76be6ee857fe58d7b9082438c3",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 200,
+                "text": "models.\n•\nScalable: The system can handle high traffic volume.\n•\nHighly available: The system should remain available and accessible when part of the\nsystem is offline, slows down, or experiences unexpected network errors.\nBack of the envelope estimation\n•\nAssume 10 million daily active users (DAU).\n•"
+            }
+        ]
+    },
+    {
+        "id": "factual_06",
+        "question_type": "factual",
+        "question": "In the news feed system chapter, what is the maximum number of friends a user can have, and what is the daily active user count assumed?",
+        "retrieval_top_k": 3,
+        "route": "decompose_query",
+        "needs_decomposition": true,
+        "subqueries": [
+            "What is the maximum number of friends a user can have in the news feed system chapter?",
+            "What is the assumed daily active user count in the news feed system chapter?"
+        ],
+        "answer": "The news‑feed design assumes that a user can have up to **5,000 friends** and that the system serves about **10 million daily active users (DAU)**[1][2].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "8cd012aef20943909888b8c61ebd9bce876d313bf5c2327457e7f1d7e6a9a2fe",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 43,
+                "text": "close friends are more important than posts from a group.\nInterviewer\n: \nTo keep things simple, let us assume the feed is sorted by reverse chronological\norder.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million daily active users (DAU)\nCandidate\n:"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "57b0d4e7983682961dfff066cc18efb299479bcd31e6b8c2e0e43c8be9f496a7",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 166,
+                "text": "such as topic scores? For instance, posts from your close friends have higher scores.\nInterviewer\n: \nTo keep things simple, let us assume the feed is sorted by reverse chronological\norder.\nCandidate\n: \nHow many friends can a user have?\nInterviewer\n: 5000\nCandidate\n: What is the traffic volume?\nInterviewer\n: 10 million DAU\nCandidate\n:"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "86d83b1f3d846b8104d3ad8f4a1585b9809ebb76be6ee857fe58d7b9082438c3",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 200,
+                "text": "models.\n•\nScalable: The system can handle high traffic volume.\n•\nHighly available: The system should remain available and accessible when part of the\nsystem is offline, slows down, or experiences unexpected network errors.\nBack of the envelope estimation\n•\nAssume 10 million daily active users (DAU).\n•"
+            }
+        ]
+    },
+    {
+        "id": "factual_07",
+        "question_type": "factual",
+        "question": "How many autocomplete suggestions does the search autocomplete system return, and what determines which suggestions are shown?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The system is designed to return **five autocomplete suggestions**.  \nWhich five suggestions are shown is decided by **popularity**, i.e., the historical frequency of past queries — the most frequently issued queries are ranked highest and returned as the suggestions[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "3432457d13e80ba087e35ec3b605af0aa839b0d44294f58e7dd3128500db2353",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 200,
+                "text": "middle as well?\nInterviewer\n: Only at the beginning of a search query.\nCandidate\n: How many autocomplete suggestions should the system return?\nInterviewer\n: 5\nCandidate\n: How does the system know which 5 suggestions to return?\nInterviewer\n: This is determined by popularity, decided by the historical query frequency.\nCandidate"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "9ccd8f0048061e2011ea74927f6dfa15c89f2e19c97c1e292e69dda08f25e88a",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 200,
+                "text": "up fast enough. An article about Facebook’s autocomplete system [1] reveals that the\nsystem needs to return results within 100 milliseconds. Otherwise it will cause stuttering.\n•\nRelevant: Autocomplete suggestions should be relevant to the search term.\n•\nSorted: Results returned by the system must be sorted by popularity or other ranking\nmodels.\n•"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "54584815212d7c98ec34905d8601bfa2870387c96ca70d91e3ccbfb2ab582427",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 208,
+                "text": "prefix” can be reduced from \nO(p) \nto \nO(small constant), \naka \nO(1)\n.\nCache top search queries at each node\nTo avoid traversing the whole trie, we store top \nk\n most frequently used queries at each node.\nSince 5 to 10 autocomplete suggestions are enough for users, \nk\n is a relatively small number."
+            }
+        ]
+    },
+    {
+        "id": "conceptual_01",
+        "question_type": "conceptual",
+        "question": "Explain the tradeoff a distributed key-value store must make when a network partition occurs, according to CAP theorem, and give an example of when each choice is appropriate.",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "When a network partition happens, a distributed key‑value store can no longer guarantee **all three** CAP properties at once. It must give up either **consistency** or **availability** while still remaining partition‑tolerant — the system continues to operate despite the split, but it can only keep two of the guarantees [1].\n\n* **CP (Consistency + Partition tolerance)** – The store sacrifices availability. Reads and writes are rejected or delayed until the partition is healed so that every client always sees the same, up‑to‑date value.  \n  *Example:* A banking or inventory system where stale or conflicting data could cause financial loss. It is more important that every operation be correct than that the system answer every request immediately.\n\n* **AP (Availability + Partition tolerance)** – The store sacrifices consistency. Each partition continues to serve reads and writes, accepting that different replicas may temporarily diverge and will be reconciled later (eventual consistency).  \n  *Example:* A social‑media feed or a caching layer where serving a response quickly is critical and temporary inconsistencies are tolerable; the system can later resolve differences once the network partition resolves.  \n\nThus, during a partition the trade‑off is between **maintaining a single, up‑to‑date view of the data (consistency)** or **keeping the service responsive (availability)**, with the appropriate choice depending on the application's tolerance for stale data. [1]",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "899de7484c37e91a3891131bc813879647cc8d6dc6a773bdb8a43604a9a6254c",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 89,
+                "text": ": a CP key-value store supports\nconsistency and partition tolerance while sacrificing availability.\nAP (availability and partition tolerance) systems\n: an AP key-value store supports\navailability and partition tolerance while sacrificing consistency.\nCA (consistency and availability) systems\n: a CA key-value store supports consistency and"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "e3ebbe248dba0b91d9a9d91811da2d0b461f640a9ba65660b830f80f8c220b43",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 89,
+                "text": "Distributed key-value store\nA distributed key-value store is also called a distributed hash table, which distributes key-\nvalue pairs across many servers. When designing a distributed system, it is important to\nunderstand CAP (\nC\nonsistency, \nA\nvailability, \nP\nartition Tolerance) theorem.\nCAP theorem"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "2fb397808f4ae5e0259285e148d5e7d4c37619df425b29ad16453e1361586dda",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 89,
+                "text": "P\nartition Tolerance) theorem.\nCAP theorem\nCAP theorem states it is impossible for a distributed system to simultaneously provide more\nthan two of these three guarantees: consistency, availability, and partition tolerance. Let us\nestablish a few definitions.\nConsistency\n: consistency means all clients see the same data at the same time no matter"
+            }
+        ]
+    },
+    {
+        "id": "conceptual_02",
+        "question_type": "conceptual",
+        "question": "Why does the fixed window counter rate-limiting algorithm allow more requests through than intended, and under what conditions does this happen?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The fixed‑window counter works by resetting the available quota only when a new time window starts. If a large burst of requests arrives just before the window ends and another burst arrives immediately after the window resets, the quota is counted twice—once for each window. This “edge‑of‑window” spike lets more requests pass than the configured limit. In other words, a burst of traffic that straddles the boundary between two consecutive windows can cause the algorithm to allow more requests than intended[1][2].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "a9966200b6af02a0c9bce33a6cc1316510429b31c1972e9ecf75278aa777faf6",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 59,
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "8df5d0010b866ed308c4e2993f4a99f2ec70620c9948c69053f6c55d3a17db15",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 58,
+                "text": "A major problem with this algorithm is that a burst of traffic at the edges of time windows\ncould cause more requests than allowed quota to go through. Consider the following case:\nIn Figure 4-9, the system allows a maximum of 5 requests per minute, and the available quota"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "59f958df5971d7bcac923b5307f9516bcd9eaa3e9e4f78cca95809bc98315257",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 57,
+                "text": "outflow rate is needed.\nCons:\n•\nA burst of traffic fills up the queue with old requests, and if they are not processed in\ntime, recent requests will be rate limited.\n•\nThere are two parameters in the algorithm. It might not be easy to tune them properly.\nFixed window counter algorithm\nFixed window counter algorithm works as follows:\n•"
+            }
+        ]
+    },
+    {
+        "id": "conceptual_03",
+        "question_type": "conceptual",
+        "question": "What problem does consistent hashing solve compared to the naive hash(key) % N approach for distributing data across servers?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "Consistent hashing was introduced to avoid the two main drawbacks of the simple hash(key) % N scheme.  \nWith the naive approach, adding or removing a server changes the value of N, causing **most keys to be remapped to different shards**, which leads to large data‑movement overhead and makes scaling difficult. Consistent hashing also helps prevent **hot‑spot shards** where a popular key (e.g., a celebrity’s data) would concentrate many requests on a single server. By distributing keys around a hash ring, it **keeps data evenly balanced across servers and minimizes the amount of data that must be moved when nodes are added or removed**[1][2].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "bea8e868ae466588ce2dd1e7644658406836644c6c9e03e896a52c3dd023c7af",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 84,
+                "text": "•\nMitigate hotspot key problem. Excessive access to a specific shard could cause server\noverload. Imagine data for Katy Perry, Justin Bieber, and Lady Gaga all end up on the\nsame shard. Consistent hashing helps to mitigate the problem by distributing the data more\nevenly."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "65c12f81c6f6e0366aa7ad91deb8f0278174b8fd911b0d041bd7ca15ace3d3ac",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 92,
+                "text": "multiple servers. There are two challenges while partitioning the data:\n•\nDistribute data across multiple servers evenly.\n•\nMinimize data movement when nodes are added or removed.\nConsistent hashing discussed in Chapter 5 is a great technique to solve these problems. Let us\nrevisit how consistent hashing works at a high-level.\n•"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "ed3795b33b0f9b69d3e458bf5d92d79623ddeb3b2aea0ddf3f8111ce86cc0792",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 84,
+                "text": "Wrap up\nIn this chapter, we had an in-depth discussion about consistent hashing, including why it is\nneeded and how it works. The benefits of consistent hashing include:\n•\nMinimized keys are redistributed when servers are added or removed.\n•\nIt is easy to scale horizontally because data are more evenly distributed.\n•"
+            }
+        ]
+    },
+    {
+        "id": "conceptual_04",
+        "question_type": "conceptual",
+        "question": "Why was WebSocket chosen as the primary communication protocol for the chat system, and does every feature of the chat app need to use it?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "WebSocket was selected because it provides real‑time, bidirectional communication, which is essential for a chat system that must instantly deliver messages between clients and the server[1]. However, only the parts of the application that require this live, two‑way exchange need to use WebSocket; other features (such as sign‑up, login, etc.) can be implemented with regular request‑response protocols and do not have to go through WebSocket[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "5624ea19a2de8c6a2a074d299409b70a351f28f9b841b36418bd9fae4587ef41",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 183,
+                "text": "High-level design\nJust now we mentioned that WebSocket was chosen as the main communication protocol\nbetween the client and server for its bidirectional communication, it is important to note that\neverything else does not have to be WebSocket. In fact, most features (sign up, login, user"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "1410096871f556684e778c185966c2cf3ff518d785194a278ef9ef3ef48b3d46",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 258,
+                "text": "•\nWebSocket is suited for real-time bi-directional communication such as a chat app. For"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "d13802ce292701388805858d58c84d347c64fa289538b8761f3db194064864f9",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 197,
+                "text": "Step 4 - Wrap up\nIn this chapter, we presented a chat system architecture that supports both 1-to-1 chat and\nsmall group chat. WebSocket is used for real-time communication between the client and\nserver. The chat system contains the following components: chat servers for real-time"
+            }
+        ]
+    },
+    {
+        "id": "conceptual_05",
+        "question_type": "conceptual",
+        "question": "What are the two main problems with the sliding window log algorithm's predecessor, the fixed window counter, and how does the sliding window log fix them at a mechanical level?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The fixed‑window counter has two fundamental shortcomings:\n\n1. **Burst‑at‑boundary problem** – Because the counter is reset only at the end of each fixed interval, a surge of traffic that straddles the edge of a window can let more requests through than the quota permits [1].\n\n2. **Coarse‑grained accounting** – It only knows how many requests occurred in the last whole window, not when they occurred, so it cannot enforce a true “sliding” rate limit and can let requests that belong to the previous window slip through [1].\n\nThe sliding‑window‑log algorithm fixes these mechanically by:\n\n* Keeping an exact log of each request’s timestamp (often in a cache‑based sorted set such as Redis) [2].\n* On every new request, deleting any timestamps that are older than the configured window, then counting the remaining timestamps; the request is allowed only if that count is below the limit [2].\n\nBy tracking precise timestamps and continuously pruning outdated entries, the algorithm eliminates the edge‑burst issue and provides fine‑grained, true sliding‑window rate limiting.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "a9966200b6af02a0c9bce33a6cc1316510429b31c1972e9ecf75278aa777faf6",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 59,
+                "text": "•\nEasy to understand.\n•\nResetting available quota at the end of a unit time window fits certain use cases.\nCons:\n•\nSpike in traffic at the edges of a window could cause more requests than the allowed\nquota to go through.\nSliding window log algorithm\nAs discussed previously, the fixed window counter algorithm has a major issue: it allows"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "4b16fcf430837cea39fe272aeed23eb81c512ecb6097b7a46f26361d5c0e75b8",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 60,
+                "text": "requests will not exceed the rate limit.\nCons:\n•\nThe algorithm consumes a lot of memory because even if a request is rejected, its\ntimestamp might still be stored in memory.\nSliding window counter algorithm\nThe sliding window counter algorithm is a hybrid approach that combines the fixed window"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "ff2c6cc3ad66db4d501d0e060c89302b1ed8dddcc64e3bb6236ffbcb5d7951fb",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 59,
+                "text": "more requests to go through at the edges of a window. The sliding window log algorithm\nfixes the issue. It works as follows:\n•\nThe algorithm keeps track of request timestamps. Timestamp data is usually kept in\ncache, such as sorted sets of Redis [8].\n•\nWhen a new request comes in, remove all the outdated timestamps. Outdated timestamps"
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_01",
+        "question_type": "multi_document",
+        "question": "How does the key-value store chapter build on the consistent hashing chapter to distribute data, and what does it add on top of the basic consistent hashing algorithm?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The key‑value store chapter reuses the consistent‑hashing ring as the underlying placement mechanism: servers (nodes) and keys are hashed onto the same circular space and a key is assigned to the first server encountered when moving clockwise from the key’s position [1].  \n\nOn top of that basic algorithm the key‑value store adds several architectural features:\n\n* **A coordinator node** that acts as a proxy between clients and the distributed store, handling the get and put operations [2].  \n* **Full decentralisation**, so that nodes can be added or moved automatically without a central authority [2].  \n* **Data replication**, storing each key’s value on multiple nodes to improve reliability and availability [2].\n\nThese additions extend the simple “find the next server clockwise” approach of consistent hashing to a practical, fault‑tolerant key‑value service. [1][2]",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "d91f90b96e38af72935cfb48c5236b502addb88956548e5c89c3d93cea938389",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 103,
+                "text": "get(key)\n and \nput(key,\nvalue)\n.\n•\nA coordinator is a node that acts as a proxy between the client and the key-value store.\n•\nNodes are distributed on a ring using consistent hashing.\n•\nThe system is completely decentralized so adding and moving nodes can be automatic.\n•\nData is replicated at multiple nodes.\n•"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "41117c4f268a04fa1d6b442c54e23beac066bad9eaa7e47257642a5c175a8934",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 78,
+                "text": "Two issues in the basic approach\nThe consistent hashing algorithm was introduced by Karger et al. at MIT [1]. The basic steps\nare:\n•\nMap servers and keys on to the ring using a uniformly distributed hash function.\n•\nTo find out which server a key is mapped to, go clockwise from the key position until the\nfirst server on the ring is found."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "6dce8d6b5f9da998e1c48100116f7aa338ce10129c74256518333aa54bcd784e",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 76,
+                "text": "server 4 \nis added,\nkey0\n is stored on \nserver 0\n. Now, \nkey0\n will be stored on \nserver 4\n because \nserver 4\n is the first\nserver it encounters by going clockwise from \nkey0\n’s position on the ring. The other keys are\nnot redistributed based on consistent hashing algorithm."
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_02",
+        "question_type": "multi_document",
+        "question": "Compare how the news feed system and the chat system chapters each get new content to other users -- what mechanism does each use, and how do the two mechanisms differ?",
+        "retrieval_top_k": 3,
+        "route": "decompose_query",
+        "needs_decomposition": true,
+        "subqueries": [
+            "In the news feed system chapter, what mechanism is used to deliver new content to other users?",
+            "In the chat system chapter, what mechanism is used to deliver new content to other users?"
+        ],
+        "answer": "I don't know based on the provided documents.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "a7ae538e7f0e705963c9a2f57871f115724107e00e5cdddeb05ded00bdae1205",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 168,
+                "text": "•\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the\ncache for fast retrieval.\n•\nNotification service: inform friends that new content is available and send out push\nnotifications.\nNewsfeed building\nIn this section, we discuss how news feed is built behind the scenes. Figure 11-3 shows the\nhigh-level design:"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "e258c3ab9d976a5927e33462e93922f9da0608a6baf1f1d0100859bea08d6480",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 171,
+                "text": "We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them.\nSince fetching the news feed fast is crucial, we use a push model for the majority of users.\nFor celebrities or users who have many friends/followers, we let followers pull news content"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "d6f51aa028c99b8110f577848008506e99e1f192327a08a66b8e70f64b119788",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 43.0,
+                "text": "details will be explained in Chapter 11.\nAt the high level, the design is divided into two flows: feed publishing and news feed\nbuilding.\n•\nFeed publishing: when a user publishes a post, corresponding data is written into\ncache/database, and the post will be populated into friends’ news feed."
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_03",
+        "question_type": "multi_document",
+        "question": "The unique ID generator chapter lists several approaches to generating IDs across distributed systems. How might the URL shortener chapter's need for short, unique codes relate to those approaches, and which one would be least suitable and why?",
+        "retrieval_top_k": 3,
+        "route": "decompose_query",
+        "needs_decomposition": true,
+        "subqueries": [
+            "What are the requirements and constraints for short, unique codes in the URL shortener chapter?",
+            "What approaches are listed in the unique ID generator chapter for generating IDs across distributed systems?",
+            "How do the ID generation approaches from the unique ID generator chapter align with or differ from the short, unique code requirements of a URL shortener?",
+            "Which ID generation approach is least suitable for a URL shortener’s need for short, unique codes, and what reasons make it unsuitable?"
+        ],
+        "answer": "The URL‑shortener chapter needs a way to produce **short, globally unique codes** that can be generated quickly from many different machines.  \nIn the unique‑ID‑generator chapter the same problem is examined, and a few candidate approaches are discussed:\n\n* **Auto‑increment primary keys** – a simple sequential ID generated by a single database. The text notes that “auto_increment does not work in a distributed environment because a …” [1]  \n* **Local sequence‑number generators** – each group (or node) creates IDs that are only unique within that group, and the chapter calls this “the final approach” [2]  \n* **A distributed generator that returns a large numeric ID** which can then be **converted to a short string (e.g., base‑62)** for use as a short‑URL code [3]\n\nThe short‑URL service can therefore reuse the distributed ID generator: a node obtains a numeric ID, encodes it in base‑62 (turning “2009215674938” into “zn9edcu”), and stores the mapping [3]. This satisfies the short‑code requirement while still guaranteeing uniqueness across the whole system.\n\n### Least suitable approach\n\n**Auto‑increment** is the least suitable for a URL‑shortener in a distributed setting. Because it relies on a single database instance to hand out sequential numbers, it cannot scale across multiple nodes and would become a bottleneck and a single point of failure. The chapter explicitly states that “auto_increment does not work in a distributed environment” [1], making it inappropriate for generating the globally unique, high‑throughput IDs needed by a URL‑shortening service.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "039df8629af8f600861a56f207b4b135b58429eb8be5e8d544a9e2d7c00097fb",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 109,
+                "text": "CHAPTER 7: DESIGN A UNIQUE ID GENERATOR IN\nDISTRIBUTED SYSTEMS\nIn this chapter, you are asked to design a unique ID generator in distributed systems. Your\nfirst thought might be to use a primary key with the \nauto_increment\n attribute in a traditional\ndatabase. However, \nauto_increment\n does not work in a distributed environment because a"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "851179335b4cc191367a56834d11f80fdba24c6a70b0c4fab118c89ace538fd3",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 188,
+                "text": "This is discussed in “Chapter 7: Design a unique ID generator in a distributed system”.\nThe final approach is to use local sequence number generator. Local means IDs are only\nunique within a group. The reason why local IDs work is that maintaining message sequence"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "b63edde2ed8d2d6d4819416d1b46ade96881283060853fce127c7d16ed8abccf",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 127.0,
+                "text": "Unique ID generator returns ID: 2009215674938.\n•\nConvert the ID to shortURL using the base 62 conversion. ID (2009215674938) is\nconverted to “zn9edcu”.\n•\nSave ID, shortURL, and longURL to the database as shown in Table 8-4.\nThe distributed unique ID generator is worth mentioning. Its primary function is to generate"
+            }
+        ]
+    },
+    {
+        "id": "multi_doc_04",
+        "question_type": "multi_document",
+        "question": "Both the rate limiter chapter and the search autocomplete chapter deal with a database or cache becoming a bottleneck under high query volume. Summarize how each chapter frames that bottleneck problem.",
+        "retrieval_top_k": 3,
+        "route": "decompose_query",
+        "needs_decomposition": true,
+        "subqueries": [
+            "In the rate limiter chapter, how is the bottleneck problem of a database or cache becoming a bottleneck under high query volume described?",
+            "In the search autocomplete chapter, how is the bottleneck problem of a database or cache becoming a bottleneck under high query volume described?"
+        ],
+        "answer": "I don't know based on the provided documents.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "ff139d1d21bdee73841ab1bf486e6b3cf8bb07d1d5f8dcc20b16db1454bfd778",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50,
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "1ae35b22b580b8afb556bd7df76a75889312ae7cb7bbbd409e8af5f1362266ef",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "In this chapter, you are asked to design a rate limiter. Before starting the design, we first look\nat the benefits of using an API rate limiter:\n•\nPrevent resource starvation caused by Denial of Service (DoS) attack [1]. Almost all\nAPIs published by large tech companies enforce some form of rate limiting. For example,"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "6ca66c1ec109d7fbe399fae2ba03ccb9384f69fc147c4cd8e0b79f1fe5f7bf28",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 14.0,
+                "text": "Cache\nA cache is a temporary storage area that stores the result of expensive responses or frequently\naccessed data in memory so that subsequent requests are served more quickly. As illustrated\nin Figure 1-6, every time a new web page loads, one or more database calls are executed to"
+            }
+        ]
+    },
+    {
+        "id": "terminology_01",
+        "question_type": "terminology",
+        "question": "Define 'virtual nodes' as used in the consistent hashing and key-value store chapters, and explain the heterogeneity property they support.",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "**Virtual nodes** – In the consistent‑hash ring, a *virtual node* is a logical replica of a real server. Each physical server is represented by several points (virtual nodes) on the ring, rather than a single point. This allows keys to be spread more evenly across all servers and avoids situations where some servers store no data while others hold most of the keys [1].\n\n**Heterogeneity property** – The number of virtual nodes assigned to a server can be varied according to that server’s capacity. Servers with higher capacity receive more virtual nodes, so they are responsible for a larger portion of the key space, while smaller servers receive fewer virtual nodes. This proportional assignment enables the system to handle heterogeneous (unequal) server capabilities [2].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "ab9fdaa2a4582fbeb65d25196df91889a326e6573406cc1063688ec4340ebf60",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 79.0,
+                "text": "Second, it is possible to have a non-uniform key distribution on the ring. For instance, if\nservers are mapped to positions listed in Figure 5-11, most of the keys are stored on \nserver 2\n.\nHowever, \nserver 1\n and \nserver 3\n have no data.\nA technique called virtual nodes or replicas is used to solve these problems.\nVirtual nodes"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "7ead084ab806c24cc4752352cc8b9bad020608219d5a162f957371c68c1ee73d",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 79.0,
+                "text": "Virtual nodes\nA virtual node refers to the real node, and each server is represented by multiple virtual nodes\non the ring. In Figure 5-12, both \nserver 0\n and \nserver 1 \nhave 3 virtual nodes. The 3 is"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "47de8edd45ac25b023a3d48bf7833ca6e87b0de6e620430e14bba824d987c4c0",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 93.0,
+                "text": "load.\nHeterogeneity:\n the number of virtual nodes for a server is proportional to the server capacity.\nFor example, servers with higher capacity are assigned with more virtual nodes.\nData replication\nTo achieve high availability and reliability, data must be replicated asynchronously over \nN\nservers, where \nN\n is a configurable parameter. These \nN"
+            }
+        ]
+    },
+    {
+        "id": "terminology_02",
+        "question_type": "terminology",
+        "question": "What is the 'URL Frontier' component in the web crawler design, and where does it sit in the crawling pipeline?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The **URL Frontier** is the component that holds the list of URLs that still need to be fetched. In modern crawlers the crawl state is divided into “to‑be‑downloaded” and “already downloaded,” and the “to‑be‑downloaded” set is maintained by the URL Frontier, which typically behaves like a FIFO queue [1].  \n\nIn the crawling pipeline, a URL first passes through the “URL Seen” check; if it has not been processed before, it is placed into the URL Frontier [2]. From there the frontier feeds URLs to the downloader for fetching.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "33deaeeef9251d0152272c14a2e35a66e15b99328a6a053a0328c01eeaaa9ada",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 135.0,
+                "text": "URL Frontier\nMost modern web crawlers split the crawl state into two: to be downloaded and already\ndownloaded. The component that stores URLs to be downloaded is called the URL Frontier.\nYou can refer to this as a First-in-First-out (FIFO) queue. For detailed information about the\nURL Frontier, refer to the deep dive."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "e88157d37e7dee134f4e2319761fe83f314623a6b808f8697339650fb6b440ae",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 142.0,
+                "text": "•\nPrioritizer: It takes URLs as input and computes the priorities.\n•\nQueue f1 to fn: Each queue has an assigned priority. Queues with high priority are\nselected with higher probability.\n•\nQueue selector: Randomly choose a queue with a bias towards queues with higher\npriority.\nFigure 9-8 presents the URL frontier design, and it contains two modules:"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "066af9c0bc3d1554ba61ec5a0c94965d6feb1499765d085e2f107e446808fd4e",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 138,
+                "text": "Step 10: “URL Seen” component checks if a URL is already in the storage, if yes, it is\nprocessed before, and nothing needs to be done.\nStep 11: If a URL has not been processed before, it is added to the URL Frontier."
+            }
+        ]
+    },
+    {
+        "id": "terminology_03",
+        "question_type": "terminology",
+        "question": "In the news feed system, what does 'fanout' refer to?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "“Fanout” is the process of delivering a newly created post to all of a user’s friends—i.e., pushing the new content into each friend’s news‑feed (the fanout service) so it can be shown when they read their feed[1][2].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "8ee3c8242fade9e1611d0596e4ea03d2c0244ace3ac455a002538784ac053d30",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 171.0,
+                "text": "Only users signed in with valid \nauth_token\n are allowed to make posts. The system limits the\nnumber of posts a user can make within a certain period, vital to prevent spam and abusive\ncontent.\nFanout service\nFanout is the process of delivering a post to all friends. Two types of fanout models are:"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "a7ae538e7f0e705963c9a2f57871f115724107e00e5cdddeb05ded00bdae1205",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 168,
+                "text": "•\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the\ncache for fast retrieval.\n•\nNotification service: inform friends that new content is available and send out push\nnotifications.\nNewsfeed building\nIn this section, we discuss how news feed is built behind the scenes. Figure 11-3 shows the\nhigh-level design:"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "b814a48c629936a00ff0bd971b3c21bd1f1980c642b77918ac03c7f4bc0d498c",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 171.0,
+                "text": "them are slow and time consuming. It is called hotkey problem.\n•\nFor inactive users or those rarely log in, pre-computing news feeds waste computing\nresources.\nFanout on read\n. The news feed is generated during read time. This is an on-demand model.\nRecent posts are pulled when a user loads her home page.\nPros:\n•"
+            }
+        ]
+    },
+    {
+        "id": "terminology_04",
+        "question_type": "terminology",
+        "question": "What is 'multi-master replication' as an approach to generating unique IDs, and what is its main drawback?",
+        "retrieval_top_k": 3,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "Multi‑master replication generates unique identifiers by relying on each database’s auto‑increment feature, but instead of advancing the next ID by 1 it advances it by k – the total number of database servers in the cluster. This way each server produces IDs that are spaced apart and therefore do not clash with IDs generated on the other servers [1].\n\nThe documents provided describe how the technique works, but they do not specify what its main drawback is. I don’t know based on the provided documents.",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "e2d4abddd7ada44c33032f97c70e673ef66cfd6be6b871fc8c0a4f6ab09c85f7",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 111,
+                "text": "Multi-master replication\nAs shown in Figure 7-2, the first approach is multi-master replication.\nThis approach uses the databases’ \nauto_incremen\nt\n feature. Instead of increasing the next ID\nby 1, we increase it by \nk, \nwhere \nk\n is the number of database servers in use. As illustrated in"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "3e4cf78462631bf63db4fad77a8805572917664721c2ff016bbcb74f4cb0c8f7",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 111,
+                "text": "Step 2 - Propose high-level design and get buy-in\nMultiple options can be used to generate unique IDs in distributed systems. The options we\nconsidered are:\n•\nMulti-master replication\n•\nUniversally unique identifier (UUID)\n•\nTicket server\n•\nTwitter snowflake approach\nLet us look at each of them, how they work, and the pros/cons of each option."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "9d34bf432d55d1efb6b18d3089d42b16c20a9aed4a23a6d663bee04c233693d4",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 116.0,
+                "text": "Step 4 - Wrap up\nIn this chapter, we discussed different approaches to design a unique ID generator: multi-\nmaster replication, UUID, ticket server, and Twitter snowflake-like unique ID generator. We\nsettle on snowflake as it supports all our use cases and is scalable in a distributed\nenvironment."
+            }
+        ]
+    }
+]

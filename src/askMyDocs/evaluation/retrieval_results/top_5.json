@@ -1,0 +1,190 @@
+[
+    {
+        "id": "factual_01",
+        "question_type": "factual",
+        "question": "According to the book, how many tweets is a user allowed to post on Twitter within a 3-hour window?",
+        "retrieval_top_k": 5,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "Twitter allows a user to post up to 300 tweets in a three‑hour period[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "abc5be124344f9e2caa3efe9b27721f9004a45f12cc5ac4d9a1c5925cd58b666",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "5f0795eb4c3e34bc8d3808a60995eea6b3adf556d81906d338af69cf92e63a71",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "rate limiter, all the excess calls are blocked. Here are a few examples:\n•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "a6daa98986a7fea356bc32cf7ae8e2b2d6867f939b7b2b08eac592b785581c18",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 61,
+                "text": "only 0.003% of requests are wrongly allowed or rate limited among 400 million requests.\nHigh-level architecture\nThe basic idea of rate limiting algorithms is simple. At the high-level, we need a counter to\nkeep track of how many requests are sent from the same user, IP address, etc. If the counter is"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "0078da950a2c5dd29b63b4e3b0dabf4fa70ec76bad14c6533702d7b9bdc3a7ba",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 69.0,
+                "text": "Reference materials\n[1] Rate-limiting strategies and techniques: \nhttps://cloud.google.com/solutions/rate-limiting-\nstrategies-techniques\n[2] Twitter rate limits: \nhttps://developer.twitter.com/en/docs/basics/rate-limits\n[3] Google docs usage limits: \nhttps://developers.google.com/docs/api/limits\n[4] IBM microservices:"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "3171170d4a4961f0e05fbece26ac35dd4bf827b9596ee23139a43ac31f6830eb",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 60.0,
+                "text": "works.\nAssume the rate limiter allows a maximum of 7 requests per minute, and there are 5 requests\nin the previous minute and 3 in the current minute. For a new request that arrives at a 30%\nposition in the current minute, the number of requests in the rolling window is calculated\nusing the following formula:\n•\nRequests in current window \n+"
+            }
+        ]
+    },
+    {
+        "id": "factual_02",
+        "question_type": "factual",
+        "question": "What is Google Docs API's default rate limit for read requests, as mentioned in the rate limiter chapter?",
+        "retrieval_top_k": 5,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "Google Docs APIs allow 300 read requests per user per 60 seconds as the default limit[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "abc5be124344f9e2caa3efe9b27721f9004a45f12cc5ac4d9a1c5925cd58b666",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50,
+                "text": "Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the\nfollowing default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter\nprevents DoS attacks, either intentional or unintentional, by blocking the excess calls.\n•\nReduce cost. Limiting excess requests means fewer servers and allocating more"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "f239f10b27f26f977a18577dbd5ce6161c764a7200150c1c7eb88f4b14c52915",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 61,
+                "text": "•\nUsing this formula, we get 3 + 5 * 0.7% = 6.5 request. Depending on the use case, the\nnumber can either be rounded up or down. In our example, it is rounded down to 6.\nSince the rate limiter allows a maximum of 7 requests per minute, the current request can go\nthrough. However, the limit will be reached after receiving one more request."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "ff139d1d21bdee73841ab1bf486e6b3cf8bb07d1d5f8dcc20b16db1454bfd778",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50,
+                "text": "CHAPTER 4: DESIGN A RATE LIMITER\n \nIn a network system, a rate limiter is used to control the rate of traffic sent by a client or a\nservice. In the HTTP world, a rate limiter limits the number of client requests allowed to be\nsent over a specified period. If the API request count exceeds the threshold defined by the"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "5f0795eb4c3e34bc8d3808a60995eea6b3adf556d81906d338af69cf92e63a71",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 50.0,
+                "text": "rate limiter, all the excess calls are blocked. Here are a few examples:\n•\nA user can write no more than 2 posts per second.\n•\nYou can create a maximum of 10 accounts per day from the same IP address.\n•\nYou can claim rewards no more than 5 times per week from the same device."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "0078da950a2c5dd29b63b4e3b0dabf4fa70ec76bad14c6533702d7b9bdc3a7ba",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 69.0,
+                "text": "Reference materials\n[1] Rate-limiting strategies and techniques: \nhttps://cloud.google.com/solutions/rate-limiting-\nstrategies-techniques\n[2] Twitter rate limits: \nhttps://developer.twitter.com/en/docs/basics/rate-limits\n[3] Google docs usage limits: \nhttps://developers.google.com/docs/api/limits\n[4] IBM microservices:"
+            }
+        ]
+    },
+    {
+        "id": "factual_03",
+        "question_type": "factual",
+        "question": "In the unique ID generator design interview, how many bits must the generated IDs fit into, and what generation throughput is required?",
+        "retrieval_top_k": 5,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The design calls for IDs that fit into **64 bits**, and the system must be able to generate **at least 10,000 unique IDs per second**[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "115b5d119d3ef72bc90fdc302c15d9f6392ad997b59d63b0d29bbf64f27032e9",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 110,
+                "text": "understand the requirements and clarify ambiguities. For this interview question, the\nrequirements are listed as follows:\n•\nIDs must be unique.\n•\nIDs are numerical values only.\n•\nIDs fit into 64-bit.\n•\nIDs are ordered by date.\n•\nAbility to generate over 10,000 unique IDs per second."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "fd07f081b69ca1d483e98ac6872313e88bbc8aca877dfd97b58926b16a581223",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 110,
+                "text": "Interviewer\n: Yes, that is correct.\nCandidate\n: What is the ID length requirement?\nInterviewer\n: IDs should fit into 64-bit.\nCandidate\n: What is the scale of the system?\nInterviewer\n: The system should be able to generate 10,000 IDs per second.\nAbove are some of the sample questions that you can ask your interviewer. It is important to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "d54b4d704aeb4df118547d8d15c4a2e6a422d57630ce4391a5803d5c05768c19",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 115.0,
+                "text": "support a maximum of 4096 new IDs per millisecond."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "16aaa34f92463cd42d2480d3634651801bae7c00add6ee095fdfc3bbdc997ab5",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 112,
+                "text": "they consume. ID generator can easily scale with web servers.\nCons:\n•\nIDs are 128 bits long, but our requirement is 64 bits.\n•\nIDs do not go up with time.\n•\nIDs could be non-numeric.\nTicket Server\nTicket servers are another interesting way to generate unique IDs. Flicker developed ticket"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "80fbdf1914f1860829f1da9324178d282550c6b43c9ebb18eea32d2618738f40",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 113.0,
+                "text": "•\nMachine ID: 5 bits, which gives us \n2 ^ 5 = 32\n machines per datacenter.\n•\nSequence number: 12\n \nbits. For every ID generated on that machine/process, the sequence\nnumber is incremented by 1. The number is reset to 0 every millisecond."
+            }
+        ]
+    },
+    {
+        "id": "factual_04",
+        "question_type": "factual",
+        "question": "In the URL shortener chapter, what is the assumed daily volume of URLs generated, and what characters are allowed in the shortened URL?",
+        "retrieval_top_k": 5,
+        "route": "retrieve",
+        "needs_decomposition": false,
+        "subqueries": [],
+        "answer": "The chapter assumes **100 million URLs are generated each day**[1], and the shortened URL may use **digits 0‑9 and letters a‑z and A‑Z**[1].",
+        "retrieved_contexts": [
+            {
+                "rank": 1,
+                "chunk_id": "28f54ade7e0811ae318608b39b5204d1109010a510272e3b62d06b28a9a0416a",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 119,
+                "text": ": What is the traffic volume?\nInterviewer\n: 100 million URLs are generated per day.\nCandidate\n: How long is the shortened URL?\nInterviewer\n: As short as possible.\nCandidate\n: What characters are allowed in the shortened URL?\nInterviewer\n: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-\nZ).\nCandidate"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "497ba4fe9c0a8d2bc8aee43f9c86538f5ae97d7c3f716cde4954a6ff1b0ecc31",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 123.0,
+                "text": "id\n, \nshortURL, longURL\n.\nHash function\nHash function is used to hash a long URL to a short URL, also known as \nhashValue\n.\nHash value length\nThe \nhashValue\n consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62\npossible characters. To figure out the length of \nhashValue\n, find the smallest \nn\n such that \n62^n\n≥ 365 billion"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "fce9e6a6f2291dfd8d08341a76170ccb42faf411d9c307752d2e1b519423e0ce",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 124.0,
+                "text": "When \nn = 7, 62 ^ n = ~3.5 trillion\n, 3.5 trillion is more than enough to hold 365 billion URLs,\nso the length of \nhashValue\n is 7.\nWe will explore two types of hash functions for a URL shortener. The first one is “hash +\ncollision resolution”, and the second one is “base 62 conversion.” Let us look at them one by\none.\nHash + collision resolution"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "cac43a59dba5201df64a52ee45298a196fef1cb3097f8eadcefbc80668527b5f",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 119.0,
+                "text": "3.High availability, scalability, and fault tolerance considerations\nBack of the envelope estimation\n•\nWrite operation: 100 million URLs are generated per day.\n•\nWrite operation per second: 100 million / 24 /3600 = 1160\n•\nRead operation: Assuming ratio of read operation to write operation is 10:1, read\noperation per second: 1160 * 10 = 11,600\n•"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "748a8c33ec1e48b86fe83048152a17dfd33b67b1d9cf737e0b9ae7d55cb1a651",
+                "source": "/Users/ayuxh26/Code/AskMyDocs/src/askMyDocs/data/documents/system_design/SystemDesignInterview.pdf",
+                "page": 123.0,
+                "text": "n\n such that \n62^n\n≥ 365 billion\n. The system must support up to 365 billion URLs based on the back of the\nenvelope estimation. Table 8-1 shows the length of \nhashValue\n and the corresponding\nmaximal number of URLs it can support."
+            }
+        ]
+    }
+]
