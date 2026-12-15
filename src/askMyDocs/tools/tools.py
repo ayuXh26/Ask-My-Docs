@@ -13,7 +13,8 @@ from src.askMyDocs.nodes.web_search import web_search_node
 
 load_dotenv()
 
-retriever = create_hybrid_retriever()
+hybrid_retriever = create_hybrid_retriever()
+retrieve_and_rerank = hybrid_retriever["retrieve_and_rerank"]
 
 
 
@@ -30,7 +31,7 @@ def search_documents(
         again with a refined query if the initial results are insufficient.
     """
 
-    chunks = retriever.invoke(query)
+    chunks = retrieve_and_rerank(query)
 
     previous_chunks = state.get("conversation_chunks", [])
 
