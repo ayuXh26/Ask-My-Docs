@@ -1,50 +1,46 @@
-from langchain_core.runnables import RunnableLambda
-
+from functools import lru_cache
 from src.askMyDocs.retrieval.retriever import create_retriever
 from src.askMyDocs.retrieval.bm25_retriever import create_bm25_retriever
 from src.askMyDocs.rrf.rrf import rrf
 from src.askMyDocs.reranker.reranker import create_reranker
 
 
+@lru_cache(maxsize=1)
 def create_hybrid_retriever():
 
     vector_retriever = create_retriever()
     bm25_retriever = create_bm25_retriever()
     reranker = create_reranker()
 
-    
-    def retrieve_and_rerank(query):
+    def retrieve_candidates(query):
 
-        # Step 1: Retrieve from both systems
         vector_docs = vector_retriever.invoke(query)
         bm25_docs = bm25_retriever.invoke(query)
 
-        print("\n========== DENSE RETRIEVAL ==========")
-        for rank, doc in enumerate(vector_docs, start=1):
-            print(f"{rank}. {doc.metadata.get('chunk_id')} | Page: {doc.metadata.get('page')}")
+        print(f"\nDense documents: {len(vector_docs)}")
+        print(f"BM25 documents: {len(bm25_docs)}")
 
-        print("\n========== BM25 RETRIEVAL ==========")
-        for rank, doc in enumerate(bm25_docs, start=1):
-            print(f"{rank}. {doc.metadata.get('chunk_id')} | Page: {doc.metadata.get('page')}")
-
-        # Step 2: Combine using RRF
         hybrid_docs = rrf(vector_docs, bm25_docs)
 
-        print("\n========== RRF RESULTS ==========")
-        for rank, doc in enumerate(hybrid_docs, start=1):
-            print(f"{rank}. {doc.metadata.get('chunk_id')} | Page: {doc.metadata.get('page')}")
+        print(f"RRF candidates: {len(hybrid_docs)}")
 
-        # Step 3: Rerank
+        return hybrid_docs
+
+    def retrieve_and_rerank(query):
+
+        hybrid_docs = retrieve_candidates(query)
+
         reranked_docs = reranker.compress_documents(
-            hybrid_docs,
-            query
+            documents=hybrid_docs,
+            query=query,
         )
 
-        print("\n========== RERANKED RESULTS ==========")
-        for rank, doc in enumerate(reranked_docs, start=1):
-            print(f"{rank}. {doc.metadata.get('chunk_id')} | Page: {doc.metadata.get('page')}")
+        print(f"Reranked documents: {len(reranked_docs)}")
 
         return reranked_docs
 
-
-    return RunnableLambda(retrieve_and_rerank)
+    return {
+        "retrieve_candidates": retrieve_candidates,
+        "retrieve_and_rerank": retrieve_and_rerank,
+        "reranker": reranker,
+    }

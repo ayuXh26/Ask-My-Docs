@@ -17,6 +17,7 @@ class graphState(TypedDict, total=False):
     route: Literal[
         "direct",
         "retrieve",
+        "decompose_query",
         "web_search",
         "out_of_scope",
         "agent",
@@ -25,6 +26,7 @@ class graphState(TypedDict, total=False):
     # Retrieval
     retrieved_chunks: list[Document]
     conversation_chunks: list[Document]
+    retrieval_top_k: int
 
     # Citations
     citations: list
@@ -63,3 +65,8 @@ class graphState(TypedDict, total=False):
 
     # Evaluator diagnostics
     evaluation_scores: dict[str, Any]
+
+    #Query Classification
+    needs_decomposition: bool
+    classification_reason: str
+    subqueries: list[str]

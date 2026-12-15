@@ -1,3 +1,4 @@
+
 import logging
 from typing import Literal
 
@@ -13,6 +14,7 @@ llm = create_llm()
 
 
 class routerDecision(BaseModel):
+
     reason: str = Field(
         description="One sentence naming the rule that applies and why."
     )
@@ -34,6 +36,7 @@ DEFAULT_ROUTE = "retrieve"
 
 
 def router_node(state: graphState) -> dict:
+
     question = state.get("standalone_question", "").strip()
 
     if not question:
@@ -48,6 +51,9 @@ def router_node(state: graphState) -> dict:
         })
 
         route = decision.route
+
+        if route == "retrieve" and state.get("needs_decomposition", False):
+            route = "decompose_query"
 
         logger.info(
             "route=%s | reason=%s | q=%r",
@@ -65,5 +71,5 @@ def router_node(state: graphState) -> dict:
 
     return {
         "route": route,
-        "need_retrieval": route == "retrieve",
+        "need_retrieval": route in ("retrieve", "decompose_query"),
     }

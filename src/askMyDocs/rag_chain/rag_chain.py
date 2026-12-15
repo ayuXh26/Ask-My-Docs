@@ -11,7 +11,9 @@ from src.askMyDocs.citation.citations import extract_sources
 
 def create_rag_chain():
 
-    retriever = create_hybrid_retriever()
+    hybrid_retriever = create_hybrid_retriever()
+    retriever = hybrid_retriever["retrieve_and_rerank"]
+
     prompt = rag_prompt
     llm = create_llm()
 
@@ -36,9 +38,7 @@ def create_rag_chain():
 
     chain = (
         retrieval_chain
-        | RunnablePassthrough.assign(
-            answer=answer_chain
-        )
+        | RunnablePassthrough.assign(answer=answer_chain)
         | RunnablePassthrough.assign(
             sources=lambda x: extract_sources(x["documents"])
         )

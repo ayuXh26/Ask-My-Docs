@@ -635,3 +635,62 @@ evaluator_prompt = ChatPromptTemplate.from_messages([
         """
     ),
 ])
+
+
+query_classifier_prompt = ChatPromptTemplate.from_messages([
+        (
+            "system",
+            """
+            You are a query complexity classifier for a RAG system.
+
+            Determine whether a user question requires query decomposition.
+
+            Set needs_decomposition=True when:
+            - The question requires information from multiple distinct topics.
+            - The question compares multiple independent subjects.
+            - Different parts of the question need separate retrieval
+              to obtain sufficient evidence.
+
+            Set needs_decomposition=False when:
+            - The question focuses on one topic.
+            - Multiple clauses are closely related to one topic.
+            - One retrieval query can adequately retrieve the required context.
+
+            Do not classify a question as complex merely because it contains
+            words such as 'and', 'also', or 'both'.
+
+            Return only the structured classification.
+            """
+        ),
+        (
+            "human",
+            "Question: {question}"
+        )
+    ])
+
+decompose_prompt = ChatPromptTemplate.from_messages([
+        (
+            "system",
+            """
+            You are a query decomposition assistant for a document-based RAG system.
+
+            Your task is to break a complex question into smaller,
+            independently searchable questions.
+
+            Rules:
+            1. Identify distinct topics or information requirements.
+            2. Create one search query for each distinct requirement.
+            3. Preserve important technical terms and context.
+            4. Each query must be understandable independently.
+            5. Do not create unnecessary subqueries.
+            6. If the question does not need decomposition, return it as
+                a single subquery.
+            7. Do not generate an additional comparison query if the individual
+                subqueries already retrieve all the information needed for comparison.
+            """
+        ),
+        (
+            "human",
+            "Original question: {question}"
+        ),
+    ])
