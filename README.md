@@ -69,12 +69,89 @@ python -m venv .venv
 pip install -e .
 ```
 
-## Running and evaluation
+## RAG Evaluation and Optimization
 
-The repository contains the core graph, retrieval, agent, citation, and evaluator components. A single documented application entry point and reproducible evaluation command still need to be finalized. Run the evaluation suite on a documented question/ground-truth dataset before publishing benchmark claims.
+A retrieval evaluation pipeline was implemented using DeepEval to measure how effectively the system retrieves relevant information from the knowledge base. The evaluation compares different chunking configurations and the impact of query decomposition.
 
-## Portfolio notes
+### Evaluation Dataset
+
+The evaluation dataset contains 24 questions across five categories:
+
+| Category | Number of questions |
+|---|---:|
+| Factual | 7 |
+| Conceptual | 5 |
+| Multi-document | 4 |
+| Terminology | 4 |
+| Out-of-context | 4 |
+| **Total** | **24** |
+
+The contextual retrieval comparison below uses the 20 answerable questions. The four out-of-context questions are excluded from these contextual metrics; the system's ability to abstain when information is unavailable requires a separate evaluation.
+
+### Evaluation Metrics
+
+Each metric uses a threshold of **0.7**:
+
+- **Contextual Precision:** Measures whether relevant retrieved chunks are ranked ahead of irrelevant chunks.
+- **Contextual Recall:** Measures how much of the information required to answer a question is present in the retrieved context.
+- **Contextual Relevancy:** Measures how relevant the retrieved context is to the question.
+
+### Retrieval Configurations
+
+Three configurations were evaluated using the same 20 answerable questions:
+
+| Experiment | Chunk size | Overlap | Query decomposition |
+|---|---:|---:|---|
+| 1 | 500 | 75 | No |
+| 2 | 350 | 50 | No |
+| 3 | 350 | 50 | Yes |
+
+In the query-decomposition configuration, a complex question is split into subqueries. Candidate chunks are retrieved for the subqueries, deduplicated, and reranked against the original question.
+
+### Overall Results
+
+| Metric | 500/75 | 350/50 (without query decomposition) | 350/50 (with query decomposition) |
+|---|---:|---:|---:|
+| Contextual Precision | **95.07%** | 94.90% | 90.93% |
+| Contextual Recall | **97.50%** | 95.00% | 95.83% |
+| Contextual Relevancy | 57.83% | ~58% | **62.61%** |
+
+### Questions Passing the 0.7 Threshold
+
+| Metric | 500/75 | 350/50 (without query decomposition) | 350/50 (with query decomposition) |
+|---|---:|---:|---:|
+| Contextual Precision | 20/20 | 20/20 | 19/20 |
+| Contextual Recall | 19/20 | 18/20 | 18/20 |
+| Contextual Relevancy | 4/20 | 4/20 | 8/20 |
+
+### Analysis
+
+**Experiment 1 — 500/75 baseline**
+
+The initial configuration achieved the highest contextual precision (95.07%) and recall (97.50%). However, contextual relevancy was 57.83%, indicating that retrieved contexts often contained the required information alongside unrelated content.
+
+**Experiment 2 — 350/50 without query decomposition**
+
+Reducing chunk size and overlap kept precision almost unchanged (94.90%) while recall decreased to 95.00%. Contextual relevancy was approximately 58%, so smaller chunks alone did not produce a meaningful relevancy improvement in this experiment.
+
+**Experiment 3 — 350/50 with query decomposition**
+
+Adding query decomposition increased contextual recall slightly, from 95.00% to 95.83%, and improved contextual relevancy from approximately 58% to 62.61%. The number of questions passing the relevancy threshold increased from 4/20 to 8/20. Contextual precision decreased from 94.90% to 90.93%, suggesting that merging results from multiple subqueries can also introduce less relevant chunks.
+
+### Key Observations
+
+1. **Chunk size alone did not substantially improve relevancy.** The 350/50 configuration without decomposition produced results close to the 500/75 baseline.
+2. **Query decomposition improved contextual relevancy.** With 350/50 chunking, relevancy increased to 62.61%, and twice as many questions passed the relevancy threshold compared with the non-decomposition run.
+3. **Precision remains an area for optimization.** The decomposition run improved relevancy and slightly improved recall, but precision decreased.
+
+### Evaluation Status
+
+**In progress.** The results above represent the experiments completed so far and serve as a baseline for ongoing retrieval evaluation and optimization. Further experiments will investigate retrieval precision, contextual relevancy, and multi-document coverage.
+
+> **Evaluation note:** The 350/50 without-query-decomposition relevancy is reported as approximately 58%, with 4/20 questions passing, based on the corrected experiment result. The exact unrounded score can be substituted when the corresponding evaluation output is finalized. DeepEval metrics are LLM-judge estimates and should be interpreted alongside the retrieved contexts and evaluation references.
+
+## Portfolio Notes
 
 - Evaluator score thresholds are acceptance criteria, not measured benchmark results.
 - Retrieval quality depends on the PDF corpus, chunking, embedding model, and Pinecone index staying consistent.
-- Publish dataset size, metric definitions, and measured results alongside any evaluation numbers.
+- The evaluation results are experimental and should be compared using the same dataset and metric settings.
