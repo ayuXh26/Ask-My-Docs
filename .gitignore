@@ -16,8 +16,10 @@ src/askMyDocs/generation/test_context_builder.py
 src/askMyDocs/LLM/test_llm.py
 src/askMyDocs/rag_chain/test_chain.py
 indexed_chunks.json
-src/askMyDocs/evaluation
 src/askMyDocs/test_graph
 src/askMyDocs/test_rag
 src/askMyDocs/citation/test_context_builder
-.deepeval
+
+# RAG evaluation generated results
+src/askMyDocs/evaluation/evaluation_result/
+src/askMyDocs/evaluation/retrieval_result/
